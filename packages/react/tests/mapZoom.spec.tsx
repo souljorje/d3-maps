@@ -202,17 +202,22 @@ describe('mapZoom', () => {
     const ref = createRef<MapZoomRef>()
     const featureRef = createRef<SVGPathElement>()
     const down = vi.fn((event: MouseEvent<SVGPathElement>) => event.currentTarget)
+    const downCapture = vi.fn()
     const doubleClick = vi.fn()
+    const doubleClickCapture = vi.fn()
     const up = vi.fn()
+    const zoomStart = vi.fn()
     render(
       <MapBase>
-        <MapZoom ref={ref} config={{ duration: 0 }}>
+        <MapZoom ref={ref} config={{ duration: 0 }} onZoomStart={zoomStart}>
           <MapFeature
             ref={featureRef}
             d="M0,0L10,0"
             styles={{ default: { opacity: 0.9 }, active: { opacity: 0.7 } }}
             onMouseDown={down}
+            onMouseDownCapture={downCapture}
             onDoubleClick={doubleClick}
+            onDoubleClickCapture={doubleClickCapture}
             onMouseUp={up}
           />
         </MapZoom>
@@ -222,9 +227,13 @@ describe('mapZoom', () => {
     ref.current?.scaleTo(3, false)
     const group = ref.current!.container!
     const initialTransform = group.getAttribute('transform')
+    zoomStart.mockClear()
     dispatchMouse(path, 'mousedown', 30)
     expect(down).toHaveBeenCalledOnce()
     expect(down).toHaveReturnedWith(path)
+    expect(downCapture).toHaveBeenCalledOnce()
+    expect(downCapture).toHaveBeenCalledBefore(down)
+    expect(down).toHaveBeenCalledBefore(zoomStart)
     expect(path.style.opacity).toBe('0.7')
     dispatchMouse(window, 'mousemove', 60)
     expect(group.getAttribute('transform')).not.toBe(initialTransform)
@@ -234,6 +243,8 @@ describe('mapZoom', () => {
 
     dispatchMouse(path, 'dblclick', 60)
     expect(doubleClick).toHaveBeenCalledOnce()
+    expect(doubleClickCapture).toHaveBeenCalledOnce()
+    expect(doubleClickCapture).toHaveBeenCalledBefore(doubleClick)
   })
 
   it('delivers feature touch handlers through an active D3 gesture', () => {
