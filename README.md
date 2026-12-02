@@ -148,9 +148,7 @@ The example uses map data from `@d3-maps/atlas`.
 </MapBase>
 ```
 
-### Solid
-
-Requires Solid 2 (`solid-js` and `@solidjs/web` 2.x).
+### Solid 2
 
 ```bash
 npm install @d3-maps/solid
