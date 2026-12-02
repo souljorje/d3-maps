@@ -1,5 +1,13 @@
 # @d3-maps/core
 
+## 1.1.0
+
+### Minor Changes
+
+- [`81d894d`](https://github.com/souljorje/d3-maps/commit/81d894d251b47b3b2b2f9deca71cb185f3df1dd0) Thanks [@souljorje](https://github.com/souljorje)! - - Added the shared `createMapZoom` lifecycle.
+  - Preserved zoom state across remounts and settings updates.
+  - Restored React feature mouse-down, double-click, and touch handlers inside zoomable maps.
+
 ## 1.0.0
 
 ### Major Changes
