@@ -17,19 +17,21 @@ Interactive SVG maps toolkit for Solid 2, powered by D3.
 
 ## Install
 
+Requires Solid 2 (`solid-js` and `@solidjs/web` 2.x).
+
 ```bash
-npm install @d3-maps/solid solid-js@^2 @solidjs/web@^2
+npm install @d3-maps/solid
 ```
 
 <details>
   <summary>pnpm, bun, CDN</summary>
 
   ```bash
-  pnpm add @d3-maps/solid solid-js@^2 @solidjs/web@^2
+  pnpm add @d3-maps/solid
   ```
 
   ```bash
-  bun add @d3-maps/solid solid-js@^2 @solidjs/web@^2
+  bun add @d3-maps/solid
   ```
 
   ```html
