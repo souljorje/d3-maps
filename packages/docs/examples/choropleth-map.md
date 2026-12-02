@@ -18,6 +18,10 @@
 
 <<< ../.vitepress/examples/svelte/choropleth-map.svelte
 
+== Solid
+
+<<< ../.vitepress/examples/solid/choropleth-map.tsx
+
 :::
 
 </Demo>

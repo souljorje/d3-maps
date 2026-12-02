@@ -13,7 +13,7 @@ const PACKAGES_DIR = path.join(REPO_ROOT, 'packages')
 const SITE_BASE = process.env.VITEPRESS_BASE || '/'
 const SITE_URL = (process.env.VITEPRESS_SITE_URL || process.env.URL || process.env.DEPLOY_PRIME_URL)?.replace(/\/$/, '')
 const SITEMAP_HOSTNAME = SITE_URL ? `${SITE_URL}/` : null
-const DEFAULT_SITE_DESCRIPTION = 'Interactive SVG maps for React, Vue and Svelte. Choropleths, markers, lines, zoom and more. Powered by D3.'
+const DEFAULT_SITE_DESCRIPTION = 'Interactive SVG maps for React, Vue, Svelte and Solid. Choropleths, markers, lines, zoom and more. Powered by D3.'
 
 function toPascalCase(value) {
   return value
@@ -65,7 +65,7 @@ function createHomeStructuredData() {
 
 function resolveMetaTitle(pageData) {
   if (pageData.frontmatter.layout === 'home')
-    return 'Interactive SVG maps for React, Vue and Svelte · d3-maps'
+    return 'Interactive SVG maps for React, Vue, Svelte and Solid · d3-maps'
 
   return pageData.title
     ? `${pageData.title} · d3-maps`

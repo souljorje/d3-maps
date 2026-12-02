@@ -1,5 +1,5 @@
 ---
-description: "Interactive SVG maps for React, Vue and Svelte: choropleth map, bubble map, zoom, and more"
+description: "Interactive SVG maps for React, Vue, Svelte and Solid: choropleth map, bubble map, zoom, and more"
 ---
 
 # Examples

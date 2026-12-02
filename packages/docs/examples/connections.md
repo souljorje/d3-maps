@@ -18,6 +18,10 @@
 
 <<< ../.vitepress/examples/svelte/connections.svelte
 
+== Solid
+
+<<< ../.vitepress/examples/solid/connections.tsx
+
 :::
 
 </Demo>

@@ -48,4 +48,15 @@ function transformer(features) {
 </MapBase>
 ```
 
+== Solid
+
+```tsx{4} [solid]
+<MapBase>
+  <MapFeatures
+    data={data}
+    transformer={transformer}
+  />
+</MapBase>
+```
+
 :::

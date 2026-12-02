@@ -1,5 +1,5 @@
 ---
-description: Helpers for creating and reusing shared D3 SVG map context outside the root map component with React, Vue and Svelte
+description: Helpers for creating and reusing shared D3 SVG map context outside the root map component with React, Vue, Svelte and Solid
 ---
 
 # useCreateMapContext
@@ -101,6 +101,27 @@ Svelte exports `makeMapContext` for this use case.
 <MapBase {context}>
   <MapFeatures {data} />
 </MapBase>
+```
+
+== Solid
+
+Solid exposes `makeMapContext` for this use case. Wrap it in `createMemo` when its inputs are reactive.
+
+```tsx
+import { makeMapContext, MapBase, MapFeatures, type MapData } from '@d3-maps/solid'
+
+export function Example(props: { data: MapData }) {
+  const context = makeMapContext({ width: 420 })
+
+  return (
+    <>
+      <Toolbar context={context} />
+      <MapBase context={context}>
+        <MapFeatures data={props.data} />
+      </MapBase>
+    </>
+  )
+}
 ```
 
 :::

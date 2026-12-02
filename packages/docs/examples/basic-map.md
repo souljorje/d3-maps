@@ -18,6 +18,10 @@
 
 <<< ../.vitepress/examples/svelte/basic-map.svelte
 
+== Solid
+
+<<< ../.vitepress/examples/solid/basic-map.tsx
+
 :::
 
 </Demo>

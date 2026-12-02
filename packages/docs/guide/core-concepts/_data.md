@@ -32,4 +32,12 @@
 </MapBase>
 ```
 
+== Solid
+
+```tsx [solid]
+<MapBase>
+  <MapFeatures data={data} />
+</MapBase>
+```
+
 :::

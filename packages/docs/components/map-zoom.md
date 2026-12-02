@@ -1,5 +1,5 @@
 ---
-description: Component for D3 SVG map pan and zoom in React, Vue and Svelte
+description: Component for D3 SVG map pan and zoom in React, Vue, Svelte and Solid
 ---
 
 # MapZoom
@@ -33,13 +33,15 @@ See available methods in [d3-zoom docs](https://d3js.org/d3-zoom).
 
 ## Ref
 
-Available via component ref
+In React and Vue, the component ref exposes
 
 - `container` — `<g>` wrapper
 - `zoomBehavior` — stable [d3-zoom behavior](https://d3js.org/d3-zoom#zoom)
 - programmatic zoom methods, see [useMapZoom](/helpers/use-map-zoom) for API and usage
 
 In Svelte, `bind:this` and the `onReady` callback expose a `MapZoomHandle` with the zoom commands, `getContainer()`, and `getZoomBehavior()`. The behavior stays available before attachment and after detachment.
+
+In Solid, `ref` receives the SVG group. `onReady` receives a `MapZoomHandle` with zoom commands, `getContainer()` and `getZoomBehavior()`. The behavior stays stable for the lifetime of the handle.
 
 ## Events
 
@@ -72,6 +74,15 @@ Use `onClick` for a press where the pointer stays still or `onZoomEnd` for the e
 - `onZoomEnd(event: ZoomEvent)`
 
 Use `onclick` for a press where the pointer stays still or `onZoomEnd` for the end of a pan.
+
+== Solid
+
+- `onZoomStart(event: ZoomEvent)`
+- `onZoom(event: ZoomEvent)`
+- `onZoomEnd(event: ZoomEvent)`
+- `onReady(handle: MapZoomHandle)` after the zoom binding attaches
+
+Use `onClick` for a press where the pointer stays still or `onZoomEnd` for the end of a pan.
 
 :::
 
@@ -155,6 +166,39 @@ export function Example() {
     <MapFeatures {data} />
   </MapZoom>
 </MapBase>
+```
+
+== Solid
+
+```tsx
+import { MapBase, MapFeatures, MapZoom, type MapData, type MapZoomHandle, useMapZoom } from '@d3-maps/solid'
+import { createSignal } from 'solid-js'
+
+export function Example(props: { data: MapData }) {
+  const [zoomHandle, setZoomHandle] = createSignal<MapZoomHandle>()
+  const zoom = useMapZoom(zoomHandle)
+  const transition = { duration: 600 }
+
+  function zoomIn() {
+    zoom.scaleWith(0.5)
+  }
+
+  return (
+    <>
+      <button onClick={zoomIn}>Zoom in</button>
+      <MapBase>
+        <MapZoom
+          onReady={setZoomHandle}
+          minZoom={1}
+          maxZoom={6}
+          transition={transition}
+        >
+          <MapFeatures data={props.data} />
+        </MapZoom>
+      </MapBase>
+    </>
+  )
+}
 ```
 
 :::

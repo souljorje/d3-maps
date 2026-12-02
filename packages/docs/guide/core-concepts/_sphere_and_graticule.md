@@ -65,4 +65,24 @@
 </MapBase>
 ```
 
+== Solid
+
+```tsx{4-8,14} [solid]
+<MapBase
+  projection={geoEquirectangular}
+>
+  <MapSphere
+    fill="var(--vp-c-bg-alt)"
+    stroke="var(--vp-c-border)"
+  >
+    <MapGraticule />
+    <MapFeatures
+      data={data}
+      transformer={transformer}
+    />
+    <MapMesh data={data} stroke="#fff" />
+  </MapSphere>
+</MapBase>
+```
+
 :::

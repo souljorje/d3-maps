@@ -18,6 +18,10 @@
 
 <<< ../.vitepress/examples/svelte/sphere-and-graticule.svelte
 
+== Solid
+
+<<< ../.vitepress/examples/solid/sphere-and-graticule.tsx
+
 :::
 
 </Demo>

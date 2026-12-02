@@ -18,6 +18,10 @@
 
 <<< ../.vitepress/examples/svelte/annotations.svelte
 
+== Solid
+
+<<< ../.vitepress/examples/solid/annotations.tsx
+
 :::
 
 </Demo>

@@ -105,6 +105,40 @@
 </div>
 ```
 
+== Solid
+
+```tsx{1,4} [solid]
+<div style={{ 'aspect-ratio': '2 / 1' }}>
+  <MapBase
+    projection={geoEquirectangular}
+    aspectRatio={2 / 1}
+  >
+    <MapZoom>
+      <MapSphere
+        fill="var(--vp-c-bg-alt)"
+        stroke="var(--vp-c-border)"
+      >
+        <MapGraticule />
+        <MapFeatures
+          data={data}
+          transformer={transformer}
+          styles={styles}
+        />
+        <MapMesh data={data} stroke="#fff" />
+        <MapMarker coordinates={[-83.0457538, 42.331427]}>
+          <text
+            font-size="14"
+            y={-6}
+            text-anchor="middle"
+          >Sweet home 🧡</text>
+          <circle r="3" />
+        </MapMarker>
+      </MapSphere>
+    </MapZoom>
+  </MapBase>
+</div>
+```
+
 :::
 
 ::: details

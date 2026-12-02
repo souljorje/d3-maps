@@ -18,6 +18,10 @@
 
 <<< ../.vitepress/examples/svelte/markers.svelte
 
+== Solid
+
+<<< ../.vitepress/examples/solid/markers.tsx
+
 :::
 
 </Demo>

@@ -53,6 +53,21 @@ import { geoEquirectangular } from 'd3-geo'
 </MapBase>
 ```
 
+== Solid
+
+```tsx{1,4} [solid]
+import { geoEquirectangular } from 'd3-geo'
+
+<MapBase
+  projection={geoEquirectangular}
+>
+  <MapFeatures
+    data={data}
+    transformer={transformer}
+  />
+</MapBase>
+```
+
 :::
 
 ::: details

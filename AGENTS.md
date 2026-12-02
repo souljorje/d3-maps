@@ -1,6 +1,6 @@
 # D3-maps
 
-Interactive SVG maps toolkit with framework-agnostic core, React, Vue, and Svelte adapters, and VitePress docs.
+Interactive SVG maps toolkit with a framework-agnostic core, adapters for React, Vue, Svelte and Solid, and VitePress docs.
 
 ## Global rules
 
@@ -15,6 +15,7 @@ Interactive SVG maps toolkit with framework-agnostic core, React, Vue, and Svelt
 - [React Guide](packages/react/AGENTS.md)
 - [Vue Guide](packages/vue/AGENTS.md)
 - [Svelte Guide](packages/svelte/AGENTS.md)
+- [Solid Guide](packages/solid/AGENTS.md)
 - [Docs Guide](packages/docs/AGENTS.md)
 
 ## Repository Layout
@@ -25,7 +26,7 @@ Interactive SVG maps toolkit with framework-agnostic core, React, Vue, and Svelt
   ├─ react/ # React adapter (@d3-maps/react)
   ├─ vue/   # Vue adapter (@d3-maps/vue)
   ├─ svelte/ # Svelte adapter (@d3-maps/svelte)
-  └─ solid/  # Solid adapter (planned)
+  └─ solid/  # Solid adapter (@d3-maps/solid)
 ```
 
 ## Commands

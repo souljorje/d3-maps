@@ -1,5 +1,5 @@
 ---
-description: Component for D3 SVG map coordinate-based annotations in React, Vue and Svelte
+description: Component for D3 SVG map coordinate-based annotations in React, Vue, Svelte and Solid
 ---
 
 # MapAnnotation
@@ -92,6 +92,31 @@ Interaction state is tracked on the wrapper `<g>`.
     stroke-width={2}
   >
     <text font-size="12" text-anchor="middle" y="-6">Paris</text>
+  </MapAnnotation>
+</MapBase>
+```
+
+== Solid
+
+```tsx
+<MapBase>
+  <MapFeatures data={mapData} />
+  <MapAnnotation
+    coordinates={[2.3522, 48.8566]}
+    length={40}
+    angle={-90}
+    margin={2}
+    midpoint={[0, -50]}
+    stroke="#ff6f26"
+    stroke-width={2}
+  >
+    <text
+      font-size="12"
+      text-anchor="middle"
+      y={-6}
+    >
+      Paris
+    </text>
   </MapAnnotation>
 </MapBase>
 ```

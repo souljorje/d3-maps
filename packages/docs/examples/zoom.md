@@ -18,6 +18,10 @@
 
 <<< ../.vitepress/examples/svelte/zoom.svelte
 
+== Solid
+
+<<< ../.vitepress/examples/solid/zoom.tsx
+
 :::
 
 </Demo>

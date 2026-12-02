@@ -38,7 +38,7 @@
 | No hidden edits | Do not reorder, delete, or rewrite unchanged lines in the next step unless that edit belongs to the current concept and is explicitly highlighted. |
 | Highlight completeness | VitePress highlight ranges MUST cover all changed lines for the current step in snippets for all supported adapters. |
 | Adapter parity | Progressive snippets for supported adapters MUST represent the same conceptual delta at each step. |
-| Adapter snippet rules | Follow the relevant [React Guide](../react/AGENTS.md), [Vue Guide](../vue/AGENTS.md) or [Svelte Guide](../svelte/AGENTS.md) when writing snippets for that adapter. |
+| Adapter snippet rules | Follow the relevant [React Guide](../react/AGENTS.md), [Vue Guide](../vue/AGENTS.md), [Svelte Guide](../svelte/AGENTS.md) or [Solid Guide](../solid/AGENTS.md) when writing snippets for that adapter. |
 | Tone | Use a friendly, concise, instructional developer-doc tone. |
 | Sentence style | Prefer short declarative sentences with light imperative phrasing and minimal context. |
 | Approachability | Keep writing approachable but not chatty. |
@@ -54,6 +54,7 @@
 | Snippet consistency | Keep related snippets consistent in naming, data shapes, and structure. |
 | Vue examples | Prefer `<script setup lang="ts">` and Composition API unless the surrounding page already uses a different pattern. |
 | Svelte examples | Use `<script lang="ts">`, Svelte 5 runes for reactive state, and snippets for children. |
+| Solid examples | Use Solid 2 JSX, import JSX types from `@solidjs/web`, and render features with keyed `For` and accessor items. |
 | Migration guide sync | When `@d3-maps/react` APIs or behavior change, update [react-simple-maps migration guide](guide/migration-from-react-simple-maps.md). |
 
 ## Skills

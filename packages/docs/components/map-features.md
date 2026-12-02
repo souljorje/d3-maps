@@ -1,5 +1,5 @@
 ---
-description: Component for feature rendering on D3 SVG maps in React, Vue and Svelte
+description: Component for feature rendering on D3 SVG maps in React, Vue, Svelte and Solid
 ---
 
 # MapFeatures
@@ -34,6 +34,10 @@ Use native SVG presentation attrs like `fill` and `stroke` directly on `MapFeatu
 == Svelte
 
 - `onFeaturesChange(features: MapFeatureRendered[])` runs on the client when the rendered features change.
+
+== Solid
+
+- `onFeaturesChange(features: MapFeatureRendered[])`
 
 :::
 
@@ -89,6 +93,23 @@ Use native SVG presentation attrs like `fill` and `stroke` directly on `MapFeatu
       default: 'opacity: 0.9',
       hover: 'opacity: 0.7',
       active: 'stroke: #1f2937; stroke-width: 1.5',
+    }}
+  />
+</MapBase>
+```
+
+== Solid
+
+```tsx
+<MapBase>
+  <MapFeatures
+    data={mapData}
+    objectKey="countries"
+    fill="darkorange"
+    styles={{
+      default: { opacity: 0.9 },
+      hover: { opacity: 0.7 },
+      active: { stroke: '#1f2937', 'stroke-width': 1.5 },
     }}
   />
 </MapBase>
@@ -150,6 +171,28 @@ The `children` snippet receives `{ features }` and renders the paths for the lay
       />
     {/each}
   {/snippet}
+</MapFeatures>
+```
+
+== Solid
+
+The render callback receives a `features` accessor. Call `features()` in JSX to track the list.
+
+```tsx
+import { For } from 'solid-js'
+
+<MapFeatures data={mapData}>
+  {({ features }) => (
+    <For each={features()} keyed={(feature) => feature.key}>
+      {(feature) => (
+        <MapFeature
+          d={feature().d}
+          aria-label={String(feature().properties.name ?? 'Feature')}
+          fill="darkorange"
+        />
+      )}
+    </For>
+  )}
 </MapFeatures>
 ```
 

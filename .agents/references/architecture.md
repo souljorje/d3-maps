@@ -11,7 +11,7 @@ Make map creation with D3 simple, reactive, and responsive out of the box, acros
   ├─ react/ # React adapter (@d3-maps/react)
   ├─ vue/   # Vue adapter (@d3-maps/vue)
   ├─ svelte/ # Svelte adapter (@d3-maps/svelte)
-  └─ solid/  # Solid adapter (planned)
+  └─ solid/  # Solid adapter (@d3-maps/solid)
 ```
 
 ## Stack
@@ -27,7 +27,7 @@ Make map creation with D3 simple, reactive, and responsive out of the box, acros
 | Layer | Package | Responsibility |
 | --- | --- | --- |
 | Core | @d3-maps/core | Framework-agnostic map models, contracts, and behavior utilities. |
-| Adapter | @d3-maps/react, @d3-maps/vue and @d3-maps/svelte | Framework bindings that consume core contracts/utilities only. |
+| Adapter | @d3-maps/react, @d3-maps/vue, @d3-maps/svelte and @d3-maps/solid | Framework bindings that consume core contracts/utilities only. |
 | Docs | docs | VitePress site, examples, and API reference rendering. |
 
 ## Core Conventions
@@ -38,13 +38,13 @@ Make map creation with D3 simple, reactive, and responsive out of the box, acros
 | Adapter imports | Adapters must never import d3-related libraries directly; import only from `@d3-maps/core`. |
 | Abstraction location | Put reusable abstract logic in packages/core. |
 | Adapter scope | Keep adapters framework-specific and thin wrappers around core. |
-| Public exports | Route public API through each package's src/index.ts. |
+| Public exports | Route core and adapter exports through their package-local src/index.ts. |
 | Model contracts | Treat `feature.ts`, `marker.ts`, `zoom.ts`, and `mapObject.ts` as shared model/type contracts. |
 
 ## Docs Architecture
 | Part | Source |
 | --- | --- |
-| Example source-of-truth | packages/docs/.vitepress/examples (React, Vue and Svelte sources) |
+| Example source-of-truth | packages/docs/.vitepress/examples |
 | Example wrapper generation | scripts/docs-gen-examples.mjs -> packages/docs/examples/*.md |
 | API docs generation | typedoc.json + package.json script -> packages/docs/api/core |
 | End-to-end docs build | `pnpm docs:build` |

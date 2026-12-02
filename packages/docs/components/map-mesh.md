@@ -1,5 +1,5 @@
 ---
-description: Component for D3 SVG map TopoJSON borders and boundary lines in React, Vue and Svelte
+description: Component for D3 SVG map TopoJSON borders and boundary lines in React, Vue, Svelte and Solid
 ---
 
 # MapMesh
@@ -65,6 +65,23 @@ Use native SVG presentation attrs like `stroke` and `fill` directly on `MapMesh`
 <MapBase>
   <MapFeatures data={mapData} objectKey="countries" fill="#fff" />
   <MapMesh data={mapData} objectKey="countries" stroke="#000" />
+</MapBase>
+```
+
+== Solid
+
+```tsx
+<MapBase>
+  <MapFeatures
+    data={mapData}
+    objectKey="countries"
+    fill="#fff"
+  />
+  <MapMesh
+    data={mapData}
+    objectKey="countries"
+    stroke="#000"
+  />
 </MapBase>
 ```
 

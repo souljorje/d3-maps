@@ -1,5 +1,5 @@
 ---
-description: Troubleshooting guide for D3 SVG maps in React, Vue and Svelte, including blank maps, misplaced markers, broken projections, and layer issues
+description: Troubleshooting guide for D3 SVG maps in React, Vue, Svelte and Solid, including blank maps, misplaced markers, broken projections, and layer issues
 ---
 
 # Troubleshooting
