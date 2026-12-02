@@ -91,6 +91,8 @@ You can still use plain SVG attributes like `fill`, `stroke`, and `strokeWidth` 
 </MapBase>
 ```
 
+Inside `MapZoom`, use `onClick` for a stationary press or `onZoomEnd` for the end of a pan. See [MapZoom events](/components/map-zoom#events).
+
 ## 4. Rename marker component
 
 `Marker` -> [MapMarker](/components/map-marker)

@@ -8,6 +8,8 @@ Enables pan and zoom behavior using `d3-zoom`.
 
 Wrap layers that should move together inside [MapZoom](/components/map-zoom).
 
+A remounted `MapZoom` resumes the current zoom when it uses the same SVG. Call [reset()](/helpers/use-map-zoom#return-value) to start from the identity transform.
+
 ## Props
 
 | Parameter | Type | Default | Description |
@@ -19,7 +21,11 @@ Wrap layers that should move together inside [MapZoom](/components/map-zoom).
 
 ### config
 
-Use `config` to call native `d3-zoom` methods before rendering.
+Use `config` to call native `d3-zoom` methods.
+
+Changing `config`, including in-place changes to a reactive config object, reapplies it and overrides imperative changes to the same settings. Size, `minZoom`, and `maxZoom` updates refresh only the extents omitted by `config`. All other settings you change directly on `zoomBehavior` persist.
+
+`config.touchable` is read when `MapZoom` mounts. Changing it later takes effect after a remount.
 
 <!--@include: ./_modifiers-args-shape.md-->
 
@@ -30,12 +36,14 @@ See available methods in [d3-zoom docs](https://d3js.org/d3-zoom).
 Available via component ref
 
 - `container` — `<g>` wrapper
-- `zoomBehavior` — [d3-zoom](https://d3js.org/d3-zoom#zoom)
+- `zoomBehavior` — stable [d3-zoom behavior](https://d3js.org/d3-zoom#zoom)
 - programmatic zoom methods, see [useMapZoom](/helpers/use-map-zoom) for API and usage
 
 ## Events
 
 Lifecycle events forward the native D3 zoom event.
+
+D3 consumes `mouseup` during a mouse pan, including the release that ends it.
 
 :::tabs key:framework
 
@@ -45,11 +53,15 @@ Lifecycle events forward the native D3 zoom event.
 - `zoom(event: ZoomEvent)`
 - `zoomEnd(event: ZoomEvent)`
 
+Use `@click` for a press where the pointer stays still or `@zoom-end` for the end of a pan.
+
 == React
 
 - `onZoomStart(event: ZoomEvent)`
 - `onZoom(event: ZoomEvent)`
 - `onZoomEnd(event: ZoomEvent)`
+
+Use `onClick` for a press where the pointer stays still or `onZoomEnd` for the end of a pan.
 
 :::
 
