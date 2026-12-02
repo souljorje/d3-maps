@@ -282,7 +282,7 @@ function applyConfig(behavior: DefaultZoomBehavior, previous?: ZoomModifiers, co
     }
   }
   const previousOn = previous?.on
-  if (typeof previousOn !== 'string' && previousOn?.[1] && previousOn !== config?.on) {
+  if (typeof previousOn !== 'string' && previousOn?.[1]) {
     const [typenames, listener] = previousOn
     for (const name of typenames.trim().split(/\s+/)) {
       if (behavior.on(name) === listener) behavior.on(name, null)
@@ -292,8 +292,9 @@ function applyConfig(behavior: DefaultZoomBehavior, previous?: ZoomModifiers, co
 }
 
 /**
- * Creates a stable map zoom behavior and commands. Call update before the first
- * attach to apply the current options. Detaching keeps the SVG's zoom transform.
+ * Creates a stable map zoom behavior and commands. Call configure before the first
+ * attach and when config changes. Call update when the map size or zoom limits change.
+ * Detaching keeps the SVG's zoom transform.
  */
 export function createMapZoom(
   getContext: () => Pick<MapContext, 'width' | 'height' | 'path'>,
@@ -302,6 +303,7 @@ export function createMapZoom(
   behavior: DefaultZoomBehavior
   commands: ZoomCommands
   update: () => void
+  configure: () => void
   attach: (group: SVGGElement) => () => void
 } {
   let group: SVGGElement | undefined
@@ -330,9 +332,15 @@ export function createMapZoom(
     const { minZoom = ZOOM_DEFAULTS.minZoom, maxZoom = ZOOM_DEFAULTS.maxZoom, config } = getOptions()
     if (config?.scaleExtent == null) behavior.scaleExtent([minZoom, maxZoom])
     if (config?.translateExtent == null) behavior.translateExtent([[0, 0], [width, height]])
-    if (config === previousConfig) return
+  }
+
+  function configure(): void {
+    const { config } = getOptions()
     applyConfig(behavior, previousConfig, config)
-    previousConfig = config
+    const on = config?.on
+    // Preserve the previous listener arguments when the tuple is edited in place.
+    previousConfig = config && { ...config, on: typeof on !== 'string' && on ? [...on] : on }
+    update()
   }
 
   function attach(element: SVGGElement): () => void {
@@ -356,7 +364,7 @@ export function createMapZoom(
     return cleanup
   }
 
-  return { behavior, commands: createZoomCommandsProxy(() => group && commands), update, attach }
+  return { behavior, commands: createZoomCommandsProxy(() => group && commands), update, configure, attach }
 }
 
 /**

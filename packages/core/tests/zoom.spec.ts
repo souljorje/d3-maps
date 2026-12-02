@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
-import type { ZoomBehaviorOptions, ZoomTransform } from '../src'
+import type { ZoomBehaviorOptions, ZoomModifiers, ZoomTransform } from '../src'
 
 import { select } from 'd3-selection'
 import { zoom, zoomIdentity } from 'd3-zoom'
@@ -485,7 +485,7 @@ describe('createMapZoom', () => {
     let options: ZoomBehaviorOptions = { onZoomStart: start, onZoom: firstZoom, onZoomEnd: end }
     const mapZoom = createMapZoom(() => context, () => options)
     const { behavior } = mapZoom
-    mapZoom.update()
+    mapZoom.configure()
     cleanups.push(mapZoom.attach(group))
     const wheelListener = select(svg).on('wheel.zoom')
 
@@ -516,8 +516,8 @@ describe('createMapZoom', () => {
         translateExtent: [[[0, 0], [100, 90]]],
       },
     }
-    const { behavior, update } = createMapZoom(() => context, () => options)
-    update()
+    const { behavior, configure, update } = createMapZoom(() => context, () => options)
+    configure()
     const filter = vi.fn(() => false)
     behavior.filter(filter)
 
@@ -530,32 +530,38 @@ describe('createMapZoom', () => {
     expect(behavior.translateExtent()).toEqual([[0, 0], [100, 90]])
   })
 
-  it('reapplies changed config over imperative settings and restores removed defaults', () => {
+  it('applies in-place config changes and restores defaults for deleted keys', () => {
     const { svg } = makeFixture()
     let context = makeTestMapContext()
-    let options: ZoomBehaviorOptions = {
-      config: {
-        clickDistance: 12,
-        extent: [[[1, 2], [30, 40]]],
-        scaleExtent: [[2, 5]],
-        translateExtent: [[[0, 0], [100, 90]]],
-      },
+    const config: ZoomModifiers = {
+      clickDistance: 12,
+      extent: [[[1, 2], [30, 40]]],
+      filter: () => true,
+      translateExtent: [[[0, 0], [100, 90]]],
     }
-    const { behavior, update } = createMapZoom(() => context, () => options)
-    update()
-    const filter = vi.fn(() => false)
-    behavior.filter(filter).clickDistance(4)
+    const { behavior, configure } = createMapZoom(() => context, () => ({ config }))
+    configure()
+    behavior.clickDistance(4)
 
-    options = { config: { ...options.config, clickDistance: 10 } }
-    update()
+    const filter = vi.fn(() => false)
+    config.filter = filter
+    config.clickDistance = 10
+    config.scaleExtent = [[1, 4]]
+    configure()
+    expect(behavior.filter()).toBe(filter)
     expect(behavior.clickDistance()).toBe(10)
     expect(behavior.extent().call(svg, undefined)).toEqual([[1, 2], [30, 40]])
+    expect(behavior.scaleExtent()).toEqual([1, 4])
 
-    options = {}
+    delete config.filter
+    delete config.clickDistance
+    delete config.extent
+    delete config.scaleExtent
+    delete config.translateExtent
     context = { ...context, width: 800, height: 600 }
     svg.setAttribute('viewBox', '0 0 800 600')
-    update()
-    expect(behavior.filter()).toBe(filter)
+    configure()
+    expect(behavior.filter()).toBe(zoom().filter())
     expect(behavior.clickDistance()).toBe(zoom().clickDistance())
     expect(behavior.extent()).toBe(zoom().extent())
     expect(behavior.extent().call(svg, undefined)).toEqual([[0, 0], [800, 600]])
@@ -563,13 +569,14 @@ describe('createMapZoom', () => {
     expect(behavior.translateExtent()).toEqual([[0, 0], [800, 600]])
   })
 
-  it('uses native config listener slots and preserves imperative replacements on removal', () => {
+  it('replaces in-place config listeners and preserves imperative replacements', () => {
     const { group } = makeFixture()
     const configured = vi.fn()
+    const listener: [string, typeof configured] = ['zoom end.analytics', configured]
+    const config: ZoomModifiers = { on: listener }
     const onZoom = vi.fn()
-    let options: ZoomBehaviorOptions = { config: { on: ['zoom end.analytics', configured] }, onZoom }
-    const { behavior, commands, update, attach } = createMapZoom(makeTestMapContext, () => options)
-    update()
+    const { behavior, commands, configure, update, attach } = createMapZoom(makeTestMapContext, () => ({ config, onZoom }))
+    configure()
     cleanups.push(attach(group))
     expect(behavior.on('zoom')).toBe(configured)
     const replacement = vi.fn()
@@ -582,21 +589,28 @@ describe('createMapZoom', () => {
     expect(replacement).toHaveBeenCalledOnce()
     expect(onZoom).toHaveBeenCalledOnce()
 
-    options = { onZoom }
-    update()
+    const nextListener = vi.fn()
+    listener[0] = 'start'
+    listener[1] = nextListener
+    configure()
     commands.reset(false)
     expect(behavior.on('zoom')).toBeUndefined()
     expect(configured).toHaveBeenCalledOnce()
+    expect(nextListener).toHaveBeenCalledOnce()
     expect(onZoom).toHaveBeenCalledTimes(2)
     expect(replacement).toHaveBeenCalledTimes(2)
+
+    delete config.on
+    configure()
+    expect(behavior.on('start')).toBeUndefined()
   })
 
   it('interrupts a running transition, removes zoom listeners and preserves the last transform', async () => {
     const { svg, group } = makeFixture()
-    const { behavior, commands, update, attach } = createMapZoom(makeTestMapContext, () => ({
+    const { behavior, commands, configure, attach } = createMapZoom(makeTestMapContext, () => ({
       config: { touchable: true },
     }))
-    update()
+    configure()
     const detach = attach(group)
     cleanups.push(detach)
     const selection = select(svg)
@@ -627,14 +641,14 @@ describe('createMapZoom', () => {
     vi.useFakeTimers()
     const { svg, group } = makeFixture()
     const first = createMapZoom(makeTestMapContext, () => ({ config: { touchable: true } }))
-    first.update()
+    first.configure()
     const detachFirstZoom = first.attach(group)
     cleanups.push(detachFirstZoom)
     first.commands.scaleTo(3, false)
     const stored = getCurrentZoomTransform(svg)
 
     const replacement = createMapZoom(makeTestMapContext, () => ({ config: { touchable: false } }))
-    replacement.update()
+    replacement.configure()
     const nextGroup = group.cloneNode() as SVGGElement
     nextGroup.removeAttribute('transform')
     group.replaceWith(nextGroup)

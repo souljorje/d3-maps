@@ -44,7 +44,8 @@ export function useCreateMapZoom(
     () => optionsRef.current,
   ))
 
-  useLayoutEffect(mapZoom.update, [mapZoom, context.width, context.height, minZoom, maxZoom, config])
+  useLayoutEffect(mapZoom.configure, [mapZoom, config])
+  useLayoutEffect(mapZoom.update, [mapZoom, context.width, context.height, minZoom, maxZoom])
   useLayoutEffect(() => {
     const group = containerRef.current
     if (group) return mapZoom.attach(group)

@@ -9,6 +9,7 @@ import {
 import type {
   MapContext,
   ZoomCommands,
+  ZoomModifiers,
   ZoomObject,
 } from '@d3-maps/core'
 import type {
@@ -155,29 +156,32 @@ describe('mapZoom', () => {
 
   it('uses one behavior through StrictMode and prop updates and detaches on unmount', () => {
     const ref = createRef<MapZoomRef>()
-    const tree = (width: number, maxZoom: number, duration?: number) => (
+    const tree = (width: number, maxZoom: number, config: ZoomModifiers) => (
       <StrictMode>
         <MapBase width={width} height={300}>
-          <MapZoom ref={ref} maxZoom={maxZoom} config={duration === undefined ? undefined : { duration }} />
+          <MapZoom ref={ref} maxZoom={maxZoom} config={config} />
         </MapBase>
       </StrictMode>
     )
-    const { rerender, unmount, container } = render(tree(400, 8))
+    const config = { duration: 100 }
+    const { rerender, unmount, container } = render(tree(400, 8, config))
     const zoom = ref.current!
     const { zoomBehavior: behavior, container: group } = zoom
     const svg = container.querySelector('svg')!
     zoom.scaleTo(3, false)
     expectScale(group!, 3)
 
-    rerender(tree(800, 4))
+    behavior.duration(20)
+    rerender(tree(800, 4, config))
     expect(ref.current?.zoomBehavior).toBe(behavior)
     expect(behavior.scaleExtent()).toEqual([1, 4])
     expect(behavior.translateExtent()).toEqual([[0, 0], [800, 300]])
+    expect(behavior.duration()).toBe(20)
     expectScale(group!, 3)
 
-    rerender(tree(800, 4, 0))
+    rerender(tree(800, 4, { ...config }))
     expect(ref.current?.zoomBehavior).toBe(behavior)
-    expect(behavior.duration()).toBe(0)
+    expect(behavior.duration()).toBe(100)
 
     unmount()
     expect(zoom.zoomBehavior).toBe(behavior)

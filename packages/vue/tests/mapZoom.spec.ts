@@ -9,12 +9,14 @@ import {
 import type {
   MapContext,
   ZoomCommands,
+  ZoomModifiers,
   ZoomObject,
 } from '@d3-maps/core'
 
 import type { MapZoomRef } from '../src/hooks/useMapZoom'
 
 import {
+  createZoomBehavior,
   getFeatureZoomTransform,
   zoomIdentity,
 } from '@d3-maps/core'
@@ -24,6 +26,7 @@ import {
   h,
   inject,
   nextTick,
+  reactive,
   useTemplateRef,
 } from 'vue'
 
@@ -180,6 +183,37 @@ describe('mapZoom', () => {
     zoom.transform(transform, false)
 
     expect(wrapper.get('[data-testid="map-zoom-group"]').attributes('transform')).toBe(transform.toString())
+  })
+
+  it('applies in-place changes to reactive config and resets deleted settings', async () => {
+    const firstFilter = vi.fn(() => true)
+    const nextFilter = vi.fn(() => false)
+    const config = reactive<ZoomModifiers>({ filter: firstFilter })
+    const wrapper = mount(defineComponent({
+      setup() {
+        return () => h(MapBase, null, {
+          default: () => h(MapZoom, { ref: 'zoom', config }),
+        })
+      },
+    }))
+    const { zoomBehavior: behavior } = getZoomRef(wrapper)
+    expect(behavior.filter()).toBe(firstFilter)
+
+    config.filter = nextFilter
+    await nextTick()
+    expect(getZoomRef(wrapper).zoomBehavior).toBe(behavior)
+    expect(behavior.filter()).toBe(nextFilter)
+
+    config.scaleExtent = [[1, 4]]
+    await nextTick()
+    expect(behavior.scaleExtent()).toEqual([1, 4])
+
+    delete config.filter
+    delete config.scaleExtent
+    await nextTick()
+    expect(behavior.filter()).toBe(createZoomBehavior().filter())
+    expect(behavior.scaleExtent()).toEqual([1, 8])
+    wrapper.unmount()
   })
 
   it('exposes scaleWith and scaleTo through D3 scale helpers', async () => {

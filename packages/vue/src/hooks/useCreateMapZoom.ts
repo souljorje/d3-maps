@@ -41,7 +41,7 @@ export function useCreateMapZoom(
 ): CreateMapZoomResult {
   const context = useMapContext()
 
-  const { behavior, commands, update, attach } = createMapZoom(
+  const { behavior, commands, update, configure, attach } = createMapZoom(
     () => context.value,
     () => ({
       minZoom: props.minZoom,
@@ -54,13 +54,13 @@ export function useCreateMapZoom(
 
   provide(mapZoomKey, true)
 
+  watch(() => props.config, configure, { deep: true, immediate: true })
   watch([
     () => context.value.width,
     () => context.value.height,
     () => props.minZoom,
     () => props.maxZoom,
-    () => props.config,
-  ], update, { immediate: true })
+  ], update)
 
   let detach: (() => void) | undefined
   onMounted(() => {
