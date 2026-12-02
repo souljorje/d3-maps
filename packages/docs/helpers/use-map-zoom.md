@@ -17,7 +17,7 @@ Creates a stable set of programmatic zoom commands from a [MapZoom](/components/
 | `scaleTo(scale, transition?, point?)` | Apply an absolute scale using D3 `scaleTo` |
 | `scaleWith(delta, transition?, point?)` | Add or subtract from the current zoom scale |
 | `zoomToFeature(feature, padding?, transition?)` | Zoom to a GeoJSON feature |
-| `reset(transition?)` | Reset to `zoomIdentity` |
+| `reset(transition?)` | Reset to `zoomIdentity`, including after remounting on the same SVG |
 
 > Methods are available directly without `ref.current?.` / `ref.value?.`
 

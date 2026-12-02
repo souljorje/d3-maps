@@ -8,6 +8,8 @@ Enables pan and zoom behavior using `d3-zoom`.
 
 Wrap layers that should move together inside [MapZoom](/components/map-zoom).
 
+A remounted `MapZoom` resumes the current zoom when it uses the same SVG. Call [reset()](/helpers/use-map-zoom#return-value) to start from the identity transform.
+
 ## Props
 
 | Parameter | Type | Default | Description |
@@ -19,7 +21,9 @@ Wrap layers that should move together inside [MapZoom](/components/map-zoom).
 
 ### config
 
-Use `config` to call native `d3-zoom` methods before rendering.
+When zoom settings update, `config` takes precedence over imperative changes to the same settings. Imperative changes to other `zoomBehavior` settings persist across updates. `minZoom`, `maxZoom`, and the map dimensions supply the default scale and translation limits on each update.
+
+The `touchable` setting controls which SVGs receive D3 touch listeners when `MapZoom` mounts. Unnamed `config.on` listeners can run alongside unnamed listeners registered directly on `zoomBehavior`.
 
 <!--@include: ./_modifiers-args-shape.md-->
 
@@ -30,12 +34,14 @@ See available methods in [d3-zoom docs](https://d3js.org/d3-zoom).
 Available via component ref
 
 - `container` — `<g>` wrapper
-- `zoomBehavior` — [d3-zoom](https://d3js.org/d3-zoom#zoom)
+- `zoomBehavior` — stable [d3-zoom behavior](https://d3js.org/d3-zoom#zoom)
 - programmatic zoom methods, see [useMapZoom](/helpers/use-map-zoom) for API and usage
 
 ## Events
 
 Lifecycle events forward the native D3 zoom event.
+
+D3 consumes `mouseup` during a mouse pan, including the release that ends it.
 
 :::tabs key:framework
 
@@ -45,11 +51,15 @@ Lifecycle events forward the native D3 zoom event.
 - `zoom(event: ZoomEvent)`
 - `zoomEnd(event: ZoomEvent)`
 
+Use `@click` for a press where the pointer stays still or `@zoom-end` for the end of a pan.
+
 == React
 
 - `onZoomStart(event: ZoomEvent)`
 - `onZoom(event: ZoomEvent)`
 - `onZoomEnd(event: ZoomEvent)`
+
+Use `onClick` for a press where the pointer stays still or `onZoomEnd` for the end of a pan.
 
 :::
 
