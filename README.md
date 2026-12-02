@@ -148,21 +148,21 @@ The example uses map data from `@d3-maps/atlas`.
 </MapBase>
 ```
 
-### Solid
+### Solid 2
 
 ```bash
-npm install @d3-maps/solid solid-js@^2 @solidjs/web@^2
+npm install @d3-maps/solid
 ```
 
 <details>
   <summary>pnpm, bun, CDN</summary>
 
   ```bash
-  pnpm add @d3-maps/solid solid-js@^2 @solidjs/web@^2
+  pnpm add @d3-maps/solid
   ```
 
   ```bash
-  bun add @d3-maps/solid solid-js@^2 @solidjs/web@^2
+  bun add @d3-maps/solid
   ```
 
   ```html

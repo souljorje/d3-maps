@@ -115,26 +115,26 @@ bun add @d3-maps/svelte
 
 :::
 
-=== Solid
+=== Solid 2
 
 :::tabs key:package-manager
 
 == npm
 
 ```bash
-npm install @d3-maps/solid solid-js@^2 @solidjs/web@^2
+npm install @d3-maps/solid
 ```
 
 == pnpm
 
 ```bash
-pnpm add @d3-maps/solid solid-js@^2 @solidjs/web@^2
+pnpm add @d3-maps/solid
 ```
 
 == bun
 
 ```bash
-bun add @d3-maps/solid solid-js@^2 @solidjs/web@^2
+bun add @d3-maps/solid
 ```
 
 == CDN
