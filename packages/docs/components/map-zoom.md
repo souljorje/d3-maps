@@ -23,9 +23,9 @@ A remounted `MapZoom` resumes the current zoom when it uses the same SVG. Call [
 
 Use `config` to call native `d3-zoom` methods.
 
-Replacing `config` reapplies its settings and overrides imperative changes to those settings. When the map size, `minZoom`, or `maxZoom` changes, `MapZoom` refreshes only the extents omitted by `config`. Other settings changed directly on `zoomBehavior` persist.
+Changing `config`, including in-place changes to a reactive object in Vue, reapplies it and overrides imperative changes to the same settings. Size, `minZoom`, and `maxZoom` updates refresh only the extents omitted by `config`. All other settings you change directly on `zoomBehavior` persist.
 
-The `touchable` setting controls which SVGs receive D3 touch listeners when `MapZoom` mounts.
+`config.touchable` is read when `MapZoom` mounts. Changing it later takes effect after a remount.
 
 <!--@include: ./_modifiers-args-shape.md-->
 
