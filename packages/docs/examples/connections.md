@@ -14,6 +14,10 @@
 
 <<< ../.vitepress/examples/react/connections.tsx
 
+== Solid
+
+<<< ../.vitepress/examples/solid/connections.tsx
+
 :::
 
 </Demo>

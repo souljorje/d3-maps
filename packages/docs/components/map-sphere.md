@@ -1,5 +1,5 @@
 ---
-description: Component for D3 SVG map sphere path styling in React and Vue
+description: Component for D3 SVG map sphere path styling in React, Vue and Solid
 ---
 
 # MapSphere
@@ -42,6 +42,25 @@ Place map content inside `MapSphere` to render it between the background path an
 ```
 
 == React
+
+```tsx
+<MapBase>
+  <MapZoom>
+    <MapSphere fill="#f8fafc" stroke="#cbd5e1">
+      <MapFeatures data={mapData} fill="#f1f5f9" />
+      <MapGraticule
+        stroke="#94a3b8"
+        config={{
+          step: [[15, 15]],
+          precision: 2.5,
+        }}
+      />
+    </MapSphere>
+  </MapZoom>
+</MapBase>
+```
+
+== Solid
 
 ```tsx
 <MapBase>

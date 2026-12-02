@@ -34,7 +34,7 @@ Tsdown and package-boundary rules for published workspaces.
 ## Stylesheets
 
 - Package JS entries stay side-effect-free.
-- Consumers import adapter styles explicitly from `@d3-maps/react/style.css` or `@d3-maps/vue/style.css`.
+- Consumers import adapter styles explicitly from `@d3-maps/react/style.css`, `@d3-maps/vue/style.css` or `@d3-maps/solid/style.css`.
 - Adapters copy `packages/core/src/style.css` into their own `dist/style.css`.
 
 ## Validation commands

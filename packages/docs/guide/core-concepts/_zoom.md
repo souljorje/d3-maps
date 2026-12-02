@@ -50,6 +50,28 @@
 </MapBase>
 ```
 
+== Solid
+
+```tsx{4,16} [solid]
+<MapBase
+  projection={geoEquirectangular}
+>
+  <MapZoom>
+    <MapSphere
+      fill="var(--vp-c-bg-alt)"
+      stroke="var(--vp-c-border)"
+    >
+      <MapGraticule />
+      <MapFeatures
+        data={data}
+        transformer={transformer}
+      />
+      <MapMesh data={data} stroke="#fff" />
+    </MapSphere>
+  </MapZoom>
+</MapBase>
+```
+
 :::
 
 > See [detailed example](/examples/zoom) and [programmatic zoom](/examples/programmatic-zoom) example

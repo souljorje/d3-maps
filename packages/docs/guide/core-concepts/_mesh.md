@@ -34,4 +34,18 @@
 </MapBase>
 ```
 
+== Solid
+
+```tsx{8} [solid]
+<MapBase
+  projection={geoEquirectangular}
+>
+  <MapFeatures
+    data={data}
+    transformer={transformer}
+  />
+  <MapMesh data={data} stroke="#fff" />
+</MapBase>
+```
+
 :::

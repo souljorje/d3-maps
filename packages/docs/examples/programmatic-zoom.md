@@ -14,6 +14,10 @@
 
 <<< ../.vitepress/examples/react/programmatic-zoom.tsx
 
+== Solid
+
+<<< ../.vitepress/examples/solid/programmatic-zoom.tsx
+
 :::
 
 </Demo>

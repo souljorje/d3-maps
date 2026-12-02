@@ -2,7 +2,7 @@
 
 [MapElement](/components/map-element)*, [MapFeature](/components/map-feature), [MapMarker](/components/map-marker), [MapLine](/components/map-line), and [MapAnnotation](/components/map-annotation) expose a `styles` prop for interaction-state styling  
 
-<!-- TODO: check if it works with Solid and svelte -->
+<!-- TODO: check if it works with Svelte -->
 ```ts
 const styles = {
   default: { fill: 'lightblue' }, // default state
@@ -78,6 +78,37 @@ const styles = {
 </MapBase>
 ```
 
+== Solid
+
+```tsx{13} [solid]
+<MapBase
+  projection={geoEquirectangular}
+>
+  <MapZoom>
+    <MapSphere
+      fill="var(--vp-c-bg-alt)"
+      stroke="var(--vp-c-border)"
+    >
+      <MapGraticule />
+      <MapFeatures
+        data={data}
+        transformer={transformer}
+        styles={styles}
+      />
+      <MapMesh data={data} stroke="#fff" />
+      <MapMarker coordinates={[-83.0457538, 42.331427]}>
+        <text
+          font-size="14"
+          y={-6}
+          text-anchor="middle"
+        >Sweet home 🧡</text>
+        <circle r="3" />
+      </MapMarker>
+    </MapSphere>
+  </MapZoom>
+</MapBase>
+```
+
 :::
 
 > \* [MapFeatures](/components/map-features) forwards `styles` to internally rendered `MapFeature`s
@@ -98,6 +129,12 @@ import '@d3-maps/vue/style.css'
 
 ```ts
 import '@d3-maps/react/style.css'
+```
+
+== Solid
+
+```ts
+import '@d3-maps/solid/style.css'
 ```
 
 :::

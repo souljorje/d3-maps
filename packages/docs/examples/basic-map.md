@@ -14,6 +14,10 @@
 
 <<< ../.vitepress/examples/react/basic-map.tsx
 
+== Solid
+
+<<< ../.vitepress/examples/solid/basic-map.tsx
+
 :::
 
 </Demo>

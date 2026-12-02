@@ -1,10 +1,10 @@
 ---
 layout: home
-title: Interactive SVG maps for React and Vue
+title: Interactive SVG maps for React, Vue and Solid
 description: Choropleths, markers, lines, zoom and more. Powered by D3. GeoJSON & TopoJSON suppport.
 hero:
   name: d3-maps
-  text: Interactive SVG maps <br>for <span class="react">React</span> & <span class="vue">Vue</span>
+  text: Interactive SVG maps <br>for <span class="react">React</span>, <span class="vue">Vue</span> and <span class="solid">Solid</span>
   tagline: Geographic dataviz toolkit for modern apps
   image:
     src: /d3-maps-logo.svg

@@ -51,4 +51,25 @@ A feature is any natural or human-made geographic object: country, road, land, r
 </MapBase>
 ```
 
+== Solid
+
+```tsx{1,6-15} [solid]
+import { For } from 'solid-js'
+
+<MapBase
+  projection={geoEquirectangular}
+>
+  <MapFeatures
+    data={data}
+    transformer={transformer}
+  >
+    {({ features }) => (
+      <For each={features()} keyed={(feature) => feature.key}>
+        {(feature) => <MapFeature d={feature().d} />}
+      </For>
+    )}
+  </MapFeatures>
+</MapBase>
+```
+
 :::

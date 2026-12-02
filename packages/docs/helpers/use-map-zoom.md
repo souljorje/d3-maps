@@ -1,10 +1,10 @@
 ---
-description: Helper for programmatic zoom commands with a MapZoom component ref in React and Vue
+description: Helper for programmatic zoom commands with a MapZoom component ref or handle in React, Vue and Solid
 ---
 
 # useMapZoom
 
-Creates a stable set of programmatic zoom commands from a [MapZoom](/components/map-zoom) ref
+Creates a stable set of programmatic zoom commands from a [MapZoom](/components/map-zoom) ref or handle
 
 ## Return value
 
@@ -45,6 +45,14 @@ See [ZoomTransitionStep API](/api/core/zoom#zoomtransitionstep) and [d3-transiti
 | Parameter | Type | Default | Description |
 | --- | --- | --- | --- |
 | `ref` | `RefObject<MapZoomRef \| null>` | — | `MapZoom` instance ref |
+
+== Solid
+
+| Parameter | Type | Default | Description |
+| --- | --- | --- | --- |
+| `target?` | `Accessor<ZoomCommandTarget>` | Nearest `MapZoom` | Read the handle supplied by `onReady` when calling outside `MapZoom` |
+
+Inside `MapZoom`, call `useMapZoom()` to read the nearest zoom commands.
 
 :::
 
@@ -141,6 +149,57 @@ export function Example() {
       <MapZoom ref={zoomRef}>
         <MapFeatures />
       </MapZoom>
+    </>
+  )
+}
+```
+
+== Solid
+
+```tsx
+import { MapBase, MapFeatures, MapZoom, type MapData, type MapZoomHandle, useMapZoom } from '@d3-maps/solid'
+import { easeCubicOut } from 'd3-ease'
+import { createSignal } from 'solid-js'
+
+export function Example(props: { data: MapData }) {
+  const [zoomHandle, setZoomHandle] = createSignal<MapZoomHandle>()
+  const zoom = useMapZoom(zoomHandle)
+  const transition = [
+    // Wait first
+    { delay: 150 },
+    // Then animate the zoom
+    { ease: easeCubicOut, duration: 500 },
+  ]
+
+  function zoomIn() {
+    zoom.scaleWith(0.5)
+  }
+
+  function zoomToCenter() {
+    zoom.translateTo(0, 0, transition)
+  }
+
+  function resetZoom() {
+    zoom.reset(transition)
+  }
+
+  return (
+    <>
+      <button onClick={zoomIn}>
+        Zoom in
+      </button>
+      <button onClick={zoomToCenter}>
+        Center
+      </button>
+      <button onClick={resetZoom}>
+        Reset
+      </button>
+
+      <MapBase>
+        <MapZoom onReady={setZoomHandle}>
+          <MapFeatures data={props.data} />
+        </MapZoom>
+      </MapBase>
     </>
   )
 }

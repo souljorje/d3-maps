@@ -6,7 +6,7 @@ Generated docs content for `packages/docs`.
 ## Pipeline
 | Step | Command | Input | Output |
 | --- | --- | --- | --- |
-| 1 | `pnpm docs:gen:examples` | packages/docs/.vitepress/examples/*.vue | generated wrappers in packages/docs/examples/*.md |
+| 1 | `pnpm docs:gen:examples` | packages/docs/.vitepress/examples | generated wrappers in packages/docs/examples/*.md |
 | 2 | `pnpm typedoc` | typedoc.json + package API exports | API markdown in packages/docs/api/core |
 | 3 | `pnpm docs:gen` | Step 1 + Step 2 | all generated docs artifacts |
 | 4 | `pnpm docs:build` | Step 3 + VitePress content | docs build for local validation and deploys |
@@ -31,7 +31,7 @@ Generated docs content for `packages/docs`.
 | Rule | Requirement |
 | --- | --- |
 | Wrapper pages | Do not manually edit generated wrappers in packages/docs/examples/*.md. |
-| Example source | Edit Vue demo source files in packages/docs/.vitepress/examples/*.vue. |
+| Example source | Edit Vue demos in packages/docs/.vitepress/examples/*.vue and matching React and Solid snippets in the react and solid subdirectories. |
 | API docs | `pnpm docs:build` regenerates API docs through the docs package `prebuild`; `pnpm typedoc` stays available for manual regeneration. |
 | API output | Treat packages/docs/api/core as generated output and do not commit it. |
 | Validation | Run `pnpm docs:build` for both local docs validation and deploy-path validation. |

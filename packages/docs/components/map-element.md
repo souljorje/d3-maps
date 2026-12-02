@@ -1,5 +1,5 @@
 ---
-description: Low-level interactive SVG path or group primitive for custom D3 map layers in React and Vue
+description: Low-level interactive SVG path or group primitive for custom D3 map layers in React, Vue and Solid
 ---
 
 # MapElement
@@ -72,6 +72,35 @@ Use native SVG attrs like `fill`, `stroke`, `role`, `aria-label`, and `tabindex`
         />
       ))
     }
+  </MapFeatures>
+</MapBase>
+```
+
+== Solid
+
+```tsx
+import { For } from 'solid-js'
+
+<MapBase>
+  <MapFeatures data={mapData}>
+    {({ features }) => (
+      <For each={features()} keyed={(feature) => feature.key}>
+        {(feature) => (
+          <MapElement
+            d={feature().d}
+            fill="darkorange"
+            styles={{
+              default: { opacity: 0.9 },
+              focus: { stroke: 'darkgreen' },
+              hover: { opacity: 0.8 },
+            }}
+            role="button"
+            aria-label={String(feature().properties.name ?? 'Object')}
+            tabindex={0}
+          />
+        )}
+      </For>
+    )}
   </MapFeatures>
 </MapBase>
 ```

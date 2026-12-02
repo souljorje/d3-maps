@@ -1,5 +1,5 @@
 ---
-description: Component for D3 SVG map graticule lines in React and Vue
+description: Component for D3 SVG map graticule lines in React, Vue and Solid
 ---
 
 # MapGraticule
@@ -48,6 +48,23 @@ See available methods in [d3-geo graticule docs](https://d3js.org/d3-geo/shape#g
 ```
 
 == React
+
+```tsx
+<MapBase>
+  <MapSphere fill="#fff" stroke="#cbd5e1">
+    <MapFeatures data={mapData} fill="#f1f5f9" />
+    <MapGraticule
+      stroke="#94a3b8"
+      config={{
+        step: [[15, 15]],
+        precision: 2.5,
+      }}
+    />
+  </MapSphere>
+</MapBase>
+```
+
+== Solid
 
 ```tsx
 <MapBase>

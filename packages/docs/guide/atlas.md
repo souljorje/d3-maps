@@ -66,6 +66,21 @@ export function App() {
 }
 ```
 
+== Solid
+
+```tsx [solid]
+import { MapBase, MapFeatures } from '@d3-maps/solid'
+import Countries from '@d3-maps/atlas/world/countries'
+
+export function App() {
+  return (
+    <MapBase fit={Countries}>
+      <MapFeatures data={Countries} />
+    </MapBase>
+  )
+}
+```
+
 :::
 
 ### World layers
@@ -93,6 +108,23 @@ import Coastline from '@d3-maps/atlas/world/coastline'
 
 ```tsx [react]
 import { MapBase, MapFeatures } from '@d3-maps/react'
+import Land from '@d3-maps/atlas/world/land'
+import Coastline from '@d3-maps/atlas/world/coastline'
+
+export function App() {
+  return (
+    <MapBase>
+      <MapFeatures data={Land} />
+      <MapFeatures data={Coastline} />
+    </MapBase>
+  )
+}
+```
+
+== Solid
+
+```tsx [solid]
+import { MapBase, MapFeatures } from '@d3-maps/solid'
 import Land from '@d3-maps/atlas/world/land'
 import Coastline from '@d3-maps/atlas/world/coastline'
 
@@ -142,6 +174,21 @@ export function App() {
 }
 ```
 
+== Solid
+
+```tsx [solid]
+import { MapBase, MapFeatures } from '@d3-maps/solid'
+import Africa from '@d3-maps/atlas/continents/africa'
+
+export function App() {
+  return (
+    <MapBase fit={Africa}>
+      <MapFeatures data={Africa} />
+    </MapBase>
+  )
+}
+```
+
 :::
 
 ### Country
@@ -167,6 +214,21 @@ import Japan from '@d3-maps/atlas/countries/japan'
 
 ```tsx [react]
 import { MapBase, MapFeatures } from '@d3-maps/react'
+import Japan from '@d3-maps/atlas/countries/japan'
+
+export function App() {
+  return (
+    <MapBase fit={Japan}>
+      <MapFeatures data={Japan} />
+    </MapBase>
+  )
+}
+```
+
+== Solid
+
+```tsx [solid]
+import { MapBase, MapFeatures } from '@d3-maps/solid'
 import Japan from '@d3-maps/atlas/countries/japan'
 
 export function App() {
@@ -205,6 +267,23 @@ import { Georgia, Germany, Russia } from '@d3-maps/atlas/countries'
 
 ```tsx [react]
 import { MapBase, MapFeatures } from '@d3-maps/react'
+import { Georgia, Germany, Russia } from '@d3-maps/atlas/countries'
+
+export function App() {
+  return (
+    <MapBase>
+      <MapFeatures data={Georgia} />
+      <MapFeatures data={Germany} />
+      <MapFeatures data={Russia} />
+    </MapBase>
+  )
+}
+```
+
+== Solid
+
+```tsx [solid]
+import { MapBase, MapFeatures } from '@d3-maps/solid'
 import { Georgia, Germany, Russia } from '@d3-maps/atlas/countries'
 
 export function App() {

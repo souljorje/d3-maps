@@ -1,5 +1,5 @@
 ---
-description: "React and Vue components for interactive SVG maps: features, markers, lines, annotations, zoom, and more"
+description: "React, Vue and Solid components for interactive SVG maps: features, markers, lines, annotations, zoom, and more"
 ---
 
 # Components
