@@ -6,7 +6,7 @@ import type { Accessor, Setter } from 'solid-js'
 import type { MapContext, MapData, MapFeatureRendered, MapZoomHandle } from '../src'
 
 import { render } from '@solidjs/web'
-import { createRoot, createSignal, flush, For, Show, useContext } from 'solid-js'
+import { createRoot, createSignal, createStore, flush, For, Show, useContext } from 'solid-js'
 
 import { sampleGeoJsonTwoFeatures, sampleTopology } from '../../../tests/fixtures/mapData'
 import { makeMapContext, MapBase, MapElement, MapFeature, MapFeatures, MapSphere, MapZoom, useMapContext, useMapZoom, zoomIdentity } from '../src'
@@ -313,6 +313,7 @@ describe('solid map components', () => {
     })
     const commands = useMapZoom(() => zoom)
     const group = container.querySelector('[data-d3m="zoom"]')!
+    expect(zoom?.getZoomBehavior().scaleExtent()).toEqual([1, 8])
     commands.transform(zoomIdentity.scale(2), false)
     expect(group.getAttribute('transform')).toContain('scale(2)')
     update(4)
@@ -329,6 +330,61 @@ describe('solid map components', () => {
     expect(zoom?.getZoomBehavior()).toBe(behavior)
     expect(zoom?.getContainer()).toBeNull()
     expect(commands.zoomToFeature({ type: 'Sphere' })).toBe(false)
+  })
+
+  it('applies in-place zoom config edits and keeps imperative filters on resize', () => {
+    const [width, setWidth] = createSignal(600)
+    const initialFilter = () => false
+    const nextFilter = () => true
+    const [config, setConfig] = createStore<{ filter?: () => boolean, scaleExtent?: [[number, number]] }>({
+      filter: initialFilter,
+      scaleExtent: [[1, 6]],
+    })
+    let zoom!: MapZoomHandle
+    const { container } = mount(() => (
+      <MapBase width={width()}>
+        <MapZoom
+          config={config}
+          onReady={(handle) => {
+            zoom = handle
+          }}
+        />
+      </MapBase>
+    ))
+    const behavior = zoom.getZoomBehavior()
+    expect(behavior.filter()).toBe(initialFilter)
+    expect(behavior.scaleExtent()).toEqual([1, 6])
+
+    setConfig((draft) => {
+      draft.filter = nextFilter
+    })
+    flush()
+    expect(behavior.filter()).toBe(nextFilter)
+
+    setConfig((draft) => {
+      draft.scaleExtent![0][1] = 4
+    })
+    flush()
+    expect(behavior.scaleExtent()).toEqual([1, 4])
+
+    const imperativeFilter = () => false
+    behavior.filter(imperativeFilter)
+    setWidth(800)
+    flush()
+    expect(behavior.translateExtent()).toEqual([[0, 0], [800, 400]])
+    expect(behavior.filter()).toBe(imperativeFilter)
+
+    setConfig((draft) => {
+      delete draft.filter
+      delete draft.scaleExtent
+    })
+    flush()
+    const svg = container.querySelector('svg')!
+    const filter = behavior.filter()
+    expect(filter.call(svg, new MouseEvent('mousedown'), undefined)).toBe(true)
+    expect(filter.call(svg, new MouseEvent('mousedown', { button: 2 }), undefined)).toBe(false)
+    expect(behavior.scaleExtent()).toEqual([1, 8])
+    expect(zoom.getZoomBehavior()).toBe(behavior)
   })
 
   it('exposes behavior before attaching and resumes zoom after remounting on the same SVG', () => {

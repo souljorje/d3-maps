@@ -3,7 +3,7 @@ import type { JSX } from '@solidjs/web'
 import type { MapZoomHandle, MapZoomProps } from '../types'
 
 import { createMapZoom } from '@d3-maps/core'
-import { createEffect, omit, onSettled, untrack } from 'solid-js'
+import { createEffect, deep, omit, onSettled, untrack } from 'solid-js'
 
 import { MapZoomContextValue, useMapContext } from '../context'
 
@@ -11,7 +11,7 @@ export function MapZoom(props: MapZoomProps): JSX.Element {
   let container: SVGGElement | undefined
   let attachedContainer: SVGGElement | null = null
   const context = useMapContext()
-  const { behavior, commands, update, attach } = createMapZoom(
+  const { behavior, commands, update, configure, attach } = createMapZoom(
     () => untrack(context),
     () => untrack(() => ({
       minZoom: props.minZoom,
@@ -32,11 +32,19 @@ export function MapZoom(props: MapZoomProps): JSX.Element {
 
   createEffect(
     () => {
+      const config = props.config
+      return config && deep(config)
+    },
+    () => untrack(configure),
+  )
+
+  createEffect(
+    () => {
       const { width, height } = context()
-      return [width, height, props.minZoom, props.maxZoom, props.config] as const
+      return [width, height, props.minZoom, props.maxZoom] as const
     },
     (settings, previous) => {
-      if (!previous || settings.some((value, index) => !Object.is(value, previous[index]))) update()
+      if (previous && settings.some((value, index) => !Object.is(value, previous[index]))) untrack(update)
     },
   )
 
