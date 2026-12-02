@@ -21,9 +21,9 @@ A remounted `MapZoom` resumes the current zoom when it uses the same SVG. Call [
 
 ### config
 
-When zoom settings update, `config` takes precedence over imperative changes to the same settings. Imperative changes to other `zoomBehavior` settings persist across updates. `minZoom`, `maxZoom`, and the map dimensions supply the default scale and translation limits on each update.
+Replacing `config` reapplies its settings and overrides imperative changes to those settings. When the map size, `minZoom`, or `maxZoom` changes, `MapZoom` refreshes only the extents omitted by `config`. Other settings changed directly on `zoomBehavior` persist.
 
-The `touchable` setting controls which SVGs receive D3 touch listeners when `MapZoom` mounts. Unnamed `config.on` listeners can run alongside unnamed listeners registered directly on `zoomBehavior`.
+The `touchable` setting controls which SVGs receive D3 touch listeners when `MapZoom` mounts.
 
 <!--@include: ./_modifiers-args-shape.md-->
 
