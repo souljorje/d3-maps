@@ -115,9 +115,7 @@ bun add @d3-maps/svelte
 
 :::
 
-=== Solid
-
-Requires Solid 2 (`solid-js` and `@solidjs/web` 2.x).
+=== Solid 2
 
 :::tabs key:package-manager
 
