@@ -45,3 +45,9 @@ jobs:
 
       - name: Run ${{ matrix.name }}
         run: ${{ matrix.command }}
+
+      - name: Check packed Svelte types
+        if: matrix.name == 'Build'
+        run: |
+          pnpm build --filter=@d3-maps/svelte
+          pnpm --filter @d3-maps/svelte check:package-types
