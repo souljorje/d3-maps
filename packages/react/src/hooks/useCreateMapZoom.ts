@@ -8,17 +8,8 @@ import type {
 } from '@d3-maps/core'
 import type { RefObject } from 'react'
 
-import {
-  applyZoomEventTransform,
-  createZoomBehavior,
-  createZoomCommands,
-  setupZoom,
-} from '@d3-maps/core'
-import {
-  useCallback,
-  useEffect,
-  useMemo,
-} from 'react'
+import { createMapZoom } from '@d3-maps/core'
+import { useLayoutEffect, useState } from 'react'
 
 import { useLatest } from './useLatest'
 import { useMapContext } from './useMapContext'
@@ -44,73 +35,23 @@ export function useCreateMapZoom(
   props: ResolvedMapZoomProps,
   eventCallbacks: MapZoomEventCallbacks,
 ): CreateMapZoomResult {
-  const { minZoom, maxZoom, transition, config } = props
+  const { minZoom, maxZoom, config } = props
   const context = useMapContext()
+  const contextRef = useLatest(context)
+  const optionsRef = useLatest({ ...props, ...eventCallbacks })
+  const [mapZoom] = useState(() => createMapZoom(
+    () => contextRef.current,
+    () => optionsRef.current,
+  ))
 
-  const {
-    onZoomStart,
-    onZoom,
-    onZoomEnd,
-  } = eventCallbacks
-  const onZoomStartRef = useLatest(onZoomStart)
-  const onZoomRef = useLatest(onZoom)
-  const onZoomEndRef = useLatest(onZoomEnd)
-
-  const onZoomStartEvent = useCallback((event: ZoomEvent) => {
-    onZoomStartRef.current?.(event)
-  }, [])
-  const onZoomEvent = useCallback((event: ZoomEvent) => {
-    applyZoomEventTransform(containerRef.current, event)
-    onZoomRef.current?.(event)
-  }, [])
-  const onZoomEndEvent = useCallback((event: ZoomEvent) => {
-    onZoomEndRef.current?.(event)
-  }, [])
-
-  const zoomBehavior = useMemo(() => {
-    return createZoomBehavior({
-      width: context.width,
-      height: context.height,
-    }, {
-      minZoom,
-      maxZoom,
-      config,
-      onZoomStart: onZoomStartEvent,
-      onZoom: onZoomEvent,
-      onZoomEnd: onZoomEndEvent,
-    })
-  }, [
-    config,
-    context.height,
-    context.width,
-    maxZoom,
-    minZoom,
-  ])
-
-  useEffect(() => {
-    setupZoom({
-      element: containerRef.current,
-      behavior: zoomBehavior,
-    })
-  }, [zoomBehavior])
-
-  const commands = useMemo(() => createZoomCommands({
-    element: () => containerRef.current,
-    behavior: () => zoomBehavior,
-    context: () => context,
-    minZoom: () => minZoom,
-    maxZoom: () => maxZoom,
-    transition: () => transition,
-  }), [
-    context,
-    maxZoom,
-    minZoom,
-    transition,
-    zoomBehavior,
-  ])
+  useLayoutEffect(mapZoom.update, [mapZoom, context.width, context.height, minZoom, maxZoom, config])
+  useLayoutEffect(() => {
+    const group = containerRef.current
+    if (group) return mapZoom.attach(group)
+  }, [mapZoom, containerRef])
 
   return {
-    commands,
-    zoomBehavior,
+    commands: mapZoom.commands,
+    zoomBehavior: mapZoom.behavior,
   }
 }

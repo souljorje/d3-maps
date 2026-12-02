@@ -9,11 +9,11 @@ import {
 import type {
   MapContext,
   ZoomCommands,
-  ZoomEvent,
   ZoomObject,
 } from '@d3-maps/core'
 import type {
   ComponentProps,
+  MouseEvent,
   RefObject,
 } from 'react'
 
@@ -24,17 +24,22 @@ import {
   zoomIdentity,
 } from '@d3-maps/core'
 import {
+  fireEvent,
   render,
   screen,
 } from '@testing-library/react'
 import {
+  createRef,
+  StrictMode,
   use,
   useRef,
 } from 'react'
+import { renderToString } from 'react-dom/server'
 
 import { MapBase } from '../src/components/MapBase'
 import { MapFeature } from '../src/components/MapFeature'
 import { MapZoom } from '../src/components/MapZoom'
+import { useCreateMapZoom } from '../src/hooks/useCreateMapZoom'
 import { MapZoomContextValue, useMapZoom } from '../src/hooks/useMapZoom'
 import { sampleGeoJson } from './fixtures'
 
@@ -128,19 +133,142 @@ describe('mapZoom', () => {
     expect(zoomRef.current?.zoomBehavior.scaleExtent()).toEqual([1, 6])
 
     const transform = zoomIdentity.scale(2)
-    const event = {
-      sourceEvent: new Event('wheel'),
-      transform,
-    } as ZoomEvent
+    zoomRef.current?.transform(transform, false)
 
-    emitZoomEvent(zoomRef, 'start', event)
-    emitZoomEvent(zoomRef, 'zoom', event)
-    emitZoomEvent(zoomRef, 'end', event)
-
-    expect(onZoomStart).toHaveBeenCalledWith(event)
-    expect(onZoom).toHaveBeenCalledWith(event)
-    expect(onZoomEnd).toHaveBeenCalledWith(event)
+    expect(onZoomStart).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ type: 'start' }))
+    expect(onZoom).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ type: 'zoom', transform }))
+    expect(onZoomEnd).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ type: 'end', transform }))
     expect(zoomGroup.getAttribute('transform')).toBe(transform.toString())
+  })
+
+  it('creates the behavior during render without attaching to the DOM', () => {
+    function Probe() {
+      const group = useRef<SVGGElement | null>(null)
+      const { zoomBehavior, commands } = useCreateMapZoom(group, { minZoom: 1, maxZoom: 8 }, {})
+      expect(zoomBehavior).toBeTypeOf('function')
+      expect(commands.zoomToFeature(sampleGeoJson.features[0])).toBe(false)
+      return <g ref={group} />
+    }
+
+    expect(renderToString(<MapBase><Probe /></MapBase>)).toContain('<g></g>')
+  })
+
+  it('uses one behavior through StrictMode and prop updates and detaches on unmount', () => {
+    const ref = createRef<MapZoomRef>()
+    const tree = (width: number, maxZoom: number, duration?: number) => (
+      <StrictMode>
+        <MapBase width={width} height={300}>
+          <MapZoom ref={ref} maxZoom={maxZoom} config={duration === undefined ? undefined : { duration }} />
+        </MapBase>
+      </StrictMode>
+    )
+    const { rerender, unmount, container } = render(tree(400, 8))
+    const zoom = ref.current!
+    const { zoomBehavior: behavior, container: group } = zoom
+    const svg = container.querySelector('svg')!
+    zoom.scaleTo(3, false)
+    expectScale(group!, 3)
+
+    rerender(tree(800, 4))
+    expect(ref.current?.zoomBehavior).toBe(behavior)
+    expect(behavior.scaleExtent()).toEqual([1, 4])
+    expect(behavior.translateExtent()).toEqual([[0, 0], [800, 300]])
+    expectScale(group!, 3)
+
+    rerender(tree(800, 4, 0))
+    expect(ref.current?.zoomBehavior).toBe(behavior)
+    expect(behavior.duration()).toBe(0)
+
+    unmount()
+    expect(zoom.zoomBehavior).toBe(behavior)
+    zoom.reset(false)
+    expectScale(group!, 3)
+    expect(fireEvent.wheel(svg, { deltaY: -500 })).toBe(true)
+  })
+
+  it('resumes the current zoom when a new MapZoom mounts in the same SVG', () => {
+    const ref = createRef<MapZoomRef>()
+    const tree = (key: string) => <MapBase><MapZoom key={key} ref={ref} /></MapBase>
+    const { rerender } = render(tree('first'))
+    const first = ref.current!
+    first.scaleTo(3, false)
+
+    rerender(tree('second'))
+    expect(ref.current?.container).not.toBe(first.container)
+    expectScale(ref.current!.container!, 3)
+  })
+
+  it('delivers feature mouse events once and clears the active style after a pan', () => {
+    const ref = createRef<MapZoomRef>()
+    const featureRef = createRef<SVGPathElement>()
+    const down = vi.fn((event: MouseEvent<SVGPathElement>) => event.currentTarget)
+    const doubleClick = vi.fn()
+    const up = vi.fn()
+    render(
+      <MapBase>
+        <MapZoom ref={ref} config={{ duration: 0 }}>
+          <MapFeature
+            ref={featureRef}
+            d="M0,0L10,0"
+            styles={{ default: { opacity: 0.9 }, active: { opacity: 0.7 } }}
+            onMouseDown={down}
+            onDoubleClick={doubleClick}
+            onMouseUp={up}
+          />
+        </MapZoom>
+      </MapBase>,
+    )
+    const path = featureRef.current!
+    ref.current?.scaleTo(3, false)
+    const group = ref.current!.container!
+    const initialTransform = group.getAttribute('transform')
+    dispatchMouse(path, 'mousedown', 30)
+    expect(down).toHaveBeenCalledOnce()
+    expect(down).toHaveReturnedWith(path)
+    expect(path.style.opacity).toBe('0.7')
+    dispatchMouse(window, 'mousemove', 60)
+    expect(group.getAttribute('transform')).not.toBe(initialTransform)
+    dispatchMouse(path, 'mouseup', 60)
+    expect(up).not.toHaveBeenCalled()
+    expect(path.style.opacity).toBe('0.9')
+
+    dispatchMouse(path, 'dblclick', 60)
+    expect(doubleClick).toHaveBeenCalledOnce()
+  })
+
+  it('delivers feature touch handlers through an active D3 gesture', () => {
+    const ref = createRef<SVGPathElement>()
+    const start = vi.fn()
+    const move = vi.fn()
+    const end = vi.fn()
+    const cancel = vi.fn()
+    const zoomStart = vi.fn()
+    render(
+      <MapBase>
+        <MapZoom config={{ touchable: true }} onZoomStart={zoomStart}>
+          <MapFeature
+            ref={ref}
+            d="M0,0L10,0"
+            onTouchStart={start}
+            onTouchMove={move}
+            onTouchEnd={end}
+            onTouchCancel={cancel}
+          />
+        </MapZoom>
+      </MapBase>,
+    )
+    const path = ref.current!
+    const touch = { identifier: 1, clientX: 20, clientY: 20, target: path }
+    const touches = [touch]
+    fireEvent.touchStart(path, { touches, changedTouches: touches })
+    fireEvent.touchMove(path, { touches, changedTouches: touches })
+    fireEvent.touchEnd(path, { touches: [], changedTouches: touches })
+    fireEvent.touchCancel(path, { touches: [], changedTouches: touches })
+    expect(start).toHaveBeenCalledOnce()
+    expect(move).toHaveBeenCalledOnce()
+    expect(end).toHaveBeenCalledOnce()
+    expect(cancel).toHaveBeenCalledOnce()
+    expect(zoomStart).toHaveBeenCalledOnce()
   })
 
   it('exposes transform and applies a native D3 zoom transform', () => {
@@ -296,18 +424,20 @@ function renderZoom(
   }
 }
 
-function emitZoomEvent(
-  zoomRef: RefObject<MapZoomRef | null>,
-  type: 'start' | 'zoom' | 'end',
-  event: ZoomEvent,
-): void {
-  const listener = zoomRef.current?.zoomBehavior.on(type) as ((event: ZoomEvent) => void) | undefined
-  listener?.(event)
-}
-
 function expectScale(element: Element, scale: number): void {
   const match = element.getAttribute('transform')?.match(/scale\(([^)]+)\)/)
   expect(Number(match?.[1])).toBeCloseTo(scale)
+}
+
+function dispatchMouse(target: Element | Window, type: string, coordinate: number): void {
+  const event = new window.MouseEvent(type, {
+    bubbles: true,
+    cancelable: true,
+    clientX: coordinate,
+    clientY: coordinate,
+  })
+  Object.defineProperty(event, 'view', { value: document.defaultView })
+  fireEvent(target, event)
 }
 
 function getZoomGroup(): SVGElement {
