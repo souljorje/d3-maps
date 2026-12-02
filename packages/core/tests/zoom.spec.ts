@@ -27,6 +27,19 @@ type ZoomView = [number, number, number]
 type Extent = [[number, number], [number, number]]
 
 describe('zoom helpers', () => {
+  it('keeps config listeners unless an explicit callback replaces the same typename', () => {
+    const configured = vi.fn()
+    const explicit = vi.fn()
+    const config: ZoomBehaviorOptions['config'] = { on: ['zoom end.analytics', configured] }
+    const behavior = createBehavior({ config })
+    expect(behavior.on('zoom')).toBe(configured)
+    expect(behavior.on('end.analytics')).toBe(configured)
+
+    const withCallbacks = createBehavior({ config, onZoom: explicit })
+    expect(withCallbacks.on('zoom')).toBe(explicit)
+    expect(withCallbacks.on('end.analytics')).toBe(configured)
+  })
+
   it('creates zoom transform from center and scale', () => {
     const transform = zoomIdentity.translate(100, 50).scale(2)
     expect(transform.x).toBe(100)
