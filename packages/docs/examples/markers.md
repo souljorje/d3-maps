@@ -14,6 +14,10 @@
 
 <<< ../.vitepress/examples/react/markers.tsx
 
+== Svelte
+
+<<< ../.vitepress/examples/svelte/markers.svelte
+
 :::
 
 </Demo>

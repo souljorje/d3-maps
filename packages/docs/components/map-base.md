@@ -1,5 +1,5 @@
 ---
-description: Component for the root D3 SVG map container and shared map context in React and Vue
+description: Component for the root D3 SVG map container and shared map context in React, Vue and Svelte
 ---
 
 # MapBase
@@ -54,7 +54,7 @@ defineProps<{
   data: MapData
 }>()
 
-function dataTransformer(features: MapFeatureNormalized[]) {
+function dataTransformer(features: readonly MapFeatureNormalized[]) {
   return features.map(/* some logic */)
 }
 
@@ -98,7 +98,7 @@ import {
 } from 'react'
 
 export function Example({ data }: { data: MapData }) {
-  const dataTransformer = useCallback((features: MapFeatureNormalized[]) => {
+  const dataTransformer = useCallback((features: readonly MapFeatureNormalized[]) => {
     return features.map(/* some logic */)
   }, [])
   const projectionConfig = useMemo(() => ({
@@ -125,6 +125,43 @@ export function Example({ data }: { data: MapData }) {
 }
 ```
 
+== Svelte
+
+```svelte
+<script lang="ts">
+  import { geoEquirectangular } from 'd3-geo'
+  import {
+    MapBase,
+    MapFeatures,
+    type MapData,
+    type MapFeatureNormalized,
+    type ProjectionConfig,
+  } from '@d3-maps/svelte'
+
+  let { data }: { data: MapData } = $props()
+
+  function dataTransformer(features: readonly MapFeatureNormalized[]) {
+    return features.map(/* some logic */)
+  }
+
+  const projectionConfig: ProjectionConfig = {
+    rotate: [[0, 12]], // array wrapper required
+    scale: 200, // single argument can be passed as it is
+    precision: [0.1], // also can be array-wrapped
+  }
+</script>
+
+<MapBase
+  fit={data}
+  fitObjectKey="countries"
+  aspectRatio={2 / 1}
+  projection={geoEquirectangular}
+  {projectionConfig}
+>
+  <MapFeatures {data} objectKey="countries" transformer={dataTransformer} />
+</MapBase>
+```
+
 :::
 
 ## Helpers
@@ -132,7 +169,9 @@ export function Example({ data }: { data: MapData }) {
 - See [useCreateMapContext](/helpers/use-create-map-context)
 - See [useMapContext](/helpers/use-map-context)
 
-For adapter code and docs examples, prefer [useMapContext](/helpers/use-map-context) or `MapBase` slot/render-prop context over rebuilding a separate map context manually
+For adapter code and docs examples, prefer [useMapContext](/helpers/use-map-context) or `MapBase` slot, render-prop, or snippet context over rebuilding a separate map context manually
+
+In Svelte, a `{#snippet children(context)}` inside `MapBase` receives the resolved `MapContext`.
 
 ## Advanced Composition
 
@@ -193,6 +232,23 @@ export function Example({ data }: { data: MapData }) {
     </>
   )
 }
+```
+
+== Svelte
+
+```svelte
+<script lang="ts">
+  import { makeMapContext, MapBase, MapFeatures, type MapData } from '@d3-maps/svelte'
+  import Toolbar from './Toolbar.svelte'
+
+  let { data }: { data: MapData } = $props()
+  const context = $derived(makeMapContext({ fit: data, aspectRatio: 2 / 1 }))
+</script>
+
+<Toolbar {context} />
+<MapBase {context}>
+  <MapFeatures {data} />
+</MapBase>
 ```
 
 :::

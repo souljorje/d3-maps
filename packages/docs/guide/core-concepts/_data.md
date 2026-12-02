@@ -22,4 +22,14 @@
 </MapBase>
 ```
 
+== Svelte
+
+```svelte [svelte]
+<MapBase>
+  <MapFeatures
+    {data}
+  />
+</MapBase>
+```
+
 :::

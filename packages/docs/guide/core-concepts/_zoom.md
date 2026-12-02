@@ -50,6 +50,26 @@
 </MapBase>
 ```
 
+== Svelte
+
+```svelte{2,14} [svelte]
+<MapBase projection={geoEquirectangular}>
+  <MapZoom>
+    <MapSphere
+      fill="var(--vp-c-bg-alt)"
+      stroke="var(--vp-c-border)"
+    >
+      <MapGraticule />
+      <MapFeatures
+        {data}
+        {transformer}
+      />
+      <MapMesh {data} stroke="#fff" />
+    </MapSphere>
+  </MapZoom>
+</MapBase>
+```
+
 :::
 
 > See [detailed example](/examples/zoom) and [programmatic zoom](/examples/programmatic-zoom) example

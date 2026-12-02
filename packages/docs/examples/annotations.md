@@ -14,6 +14,10 @@
 
 <<< ../.vitepress/examples/react/annotations.tsx
 
+== Svelte
+
+<<< ../.vitepress/examples/svelte/annotations.svelte
+
 :::
 
 </Demo>

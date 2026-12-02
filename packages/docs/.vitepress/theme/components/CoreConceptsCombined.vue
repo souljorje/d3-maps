@@ -5,20 +5,16 @@
       :projection="geoEquirectangular"
       :aspect-ratio="2 / 1"
     >
-      <MapSphere
-        fill="var(--vp-c-bg-alt)"
-        stroke="var(--vp-c-border)"
-      >
-        <MapZoom>
+      <MapZoom>
+        <MapSphere
+          fill="var(--vp-c-bg-alt)"
+          stroke="var(--vp-c-border)"
+        >
           <MapGraticule />
           <MapFeatures
             :data="data"
             :transformer="transformer"
-            :styles="{
-              default: { fill: 'lightblue' },
-              hover: { fill: 'skyblue' },
-              active: { fill: 'lightskyblue' },
-            }"
+            :styles="styles"
           />
           <MapMesh
             :data="data"
@@ -36,8 +32,8 @@
             </text>
             <circle r="3" />
           </MapMarker>
-        </MapZoom>
-      </MapSphere>
+        </MapSphere>
+      </MapZoom>
     </MapBase>
   </div>
 </template>
@@ -56,6 +52,13 @@ import {
 } from 'vue'
 
 const data = ref<MapData>()
+
+const styles = {
+  default: { fill: 'lightblue' },
+  focus: { stroke: 'deepskyblue' },
+  hover: { fill: 'skyblue' },
+  active: { fill: 'lightskyblue' },
+}
 
 const transformer: MapFeatureTransformer = (features) => (
   features.filter((feature) => feature.properties?.name !== 'Antarctica')

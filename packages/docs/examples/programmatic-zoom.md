@@ -14,6 +14,10 @@
 
 <<< ../.vitepress/examples/react/programmatic-zoom.tsx
 
+== Svelte
+
+<<< ../.vitepress/examples/svelte/programmatic-zoom.svelte
+
 :::
 
 </Demo>

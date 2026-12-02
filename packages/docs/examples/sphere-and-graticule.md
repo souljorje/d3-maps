@@ -14,6 +14,10 @@
 
 <<< ../.vitepress/examples/react/sphere-and-graticule.tsx
 
+== Svelte
+
+<<< ../.vitepress/examples/svelte/sphere-and-graticule.svelte
+
 :::
 
 </Demo>

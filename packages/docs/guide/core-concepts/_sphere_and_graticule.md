@@ -47,4 +47,22 @@
 </MapBase>
 ```
 
+== Svelte
+
+```svelte{2-6,12} [svelte]
+<MapBase projection={geoEquirectangular}>
+  <MapSphere
+    fill="var(--vp-c-bg-alt)"
+    stroke="var(--vp-c-border)"
+  >
+    <MapGraticule />
+    <MapFeatures
+      {data}
+      {transformer}
+    />
+    <MapMesh {data} stroke="#fff" />
+  </MapSphere>
+</MapBase>
+```
+
 :::

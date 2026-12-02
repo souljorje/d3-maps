@@ -66,6 +66,19 @@ export function App() {
 }
 ```
 
+== Svelte
+
+```svelte [svelte]
+<script lang="ts">
+  import { MapBase, MapFeatures } from '@d3-maps/svelte'
+  import Countries from '@d3-maps/atlas/world/countries'
+</script>
+
+<MapBase fit={Countries}>
+  <MapFeatures data={Countries} />
+</MapBase>
+```
+
 :::
 
 ### World layers
@@ -106,6 +119,21 @@ export function App() {
 }
 ```
 
+== Svelte
+
+```svelte [svelte]
+<script lang="ts">
+  import { MapBase, MapFeatures } from '@d3-maps/svelte'
+  import Land from '@d3-maps/atlas/world/land'
+  import Coastline from '@d3-maps/atlas/world/coastline'
+</script>
+
+<MapBase>
+  <MapFeatures data={Land} />
+  <MapFeatures data={Coastline} />
+</MapBase>
+```
+
 :::
 
 ### Continent
@@ -140,6 +168,19 @@ export function App() {
     </MapBase>
   )
 }
+```
+
+== Svelte
+
+```svelte [svelte]
+<script lang="ts">
+  import { MapBase, MapFeatures } from '@d3-maps/svelte'
+  import Africa from '@d3-maps/atlas/continents/africa'
+</script>
+
+<MapBase fit={Africa}>
+  <MapFeatures data={Africa} />
+</MapBase>
 ```
 
 :::
@@ -178,6 +219,19 @@ export function App() {
 }
 ```
 
+== Svelte
+
+```svelte [svelte]
+<script lang="ts">
+  import { MapBase, MapFeatures } from '@d3-maps/svelte'
+  import Japan from '@d3-maps/atlas/countries/japan'
+</script>
+
+<MapBase fit={Japan}>
+  <MapFeatures data={Japan} />
+</MapBase>
+```
+
 :::
 
 ### Multiple countries
@@ -189,7 +243,7 @@ export function App() {
 ```vue [vue]
 <script setup lang="ts">
 import { MapBase, MapFeatures } from '@d3-maps/vue'
-import { Georgia, Germany, Russia } from '@d3-maps/atlas/countries'
+import { Georgia, Germany, RussianFederation as Russia } from '@d3-maps/atlas/countries'
 </script>
 
 <template>
@@ -205,7 +259,7 @@ import { Georgia, Germany, Russia } from '@d3-maps/atlas/countries'
 
 ```tsx [react]
 import { MapBase, MapFeatures } from '@d3-maps/react'
-import { Georgia, Germany, Russia } from '@d3-maps/atlas/countries'
+import { Georgia, Germany, RussianFederation as Russia } from '@d3-maps/atlas/countries'
 
 export function App() {
   return (
@@ -216,6 +270,21 @@ export function App() {
     </MapBase>
   )
 }
+```
+
+== Svelte
+
+```svelte [svelte]
+<script lang="ts">
+  import { MapBase, MapFeatures } from '@d3-maps/svelte'
+  import { Georgia, Germany, RussianFederation as Russia } from '@d3-maps/atlas/countries'
+</script>
+
+<MapBase>
+  <MapFeatures data={Georgia} />
+  <MapFeatures data={Germany} />
+  <MapFeatures data={Russia} />
+</MapBase>
 ```
 
 :::

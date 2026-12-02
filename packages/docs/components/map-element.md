@@ -1,5 +1,5 @@
 ---
-description: Low-level interactive SVG path or group primitive for custom D3 map layers in React and Vue
+description: Low-level interactive SVG path or group primitive for custom D3 map layers in React, Vue and Svelte
 ---
 
 # MapElement
@@ -72,6 +72,31 @@ Use native SVG attrs like `fill`, `stroke`, `role`, `aria-label`, and `tabindex`
         />
       ))
     }
+  </MapFeatures>
+</MapBase>
+```
+
+== Svelte
+
+```svelte
+<MapBase>
+  <MapFeatures data={mapData}>
+    {#snippet children({ features })}
+      {#each features as feature (feature.key)}
+        <MapElement
+          d={feature.d}
+          fill="darkorange"
+          styles={{
+            default: 'opacity: 0.9',
+            focus: 'stroke: darkgreen',
+            hover: 'opacity: 0.8',
+          }}
+          role="button"
+          aria-label={String(feature.properties.name ?? 'Object')}
+          tabindex={0}
+        />
+      {/each}
+    {/snippet}
   </MapFeatures>
 </MapBase>
 ```

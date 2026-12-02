@@ -14,6 +14,10 @@
 
 <<< ../.vitepress/examples/react/connections.tsx
 
+== Svelte
+
+<<< ../.vitepress/examples/svelte/connections.svelte
+
 :::
 
 </Demo>
