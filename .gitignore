@@ -1,6 +1,7 @@
 .DS_Store
 node_modules
 dist
+.svelte-kit
 
 pnpm-error.log
 .pnpm-store
