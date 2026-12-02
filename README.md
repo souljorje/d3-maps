@@ -1,10 +1,8 @@
-# d3-maps <img src="https://raw.githubusercontent.com/souljorje/d3-maps/refs/heads/main/packages/docs/public/d3-maps-logo.svg" alt ="d3-maps logo" width="20" height="20"> [![CI](https://github.com/souljorje/d3-maps/actions/workflows/ci.yml/badge.svg)](https://github.com/souljorje/d3-maps/actions/workflows/ci.yml) [![Netlify Status](https://api.netlify.com/api/v1/badges/619b15fb-c666-48ed-9715-894474c88e35/deploy-status)](https://d3-maps.netlify.app) [![@d3-maps/vue bundle size](https://img.shields.io/bundlephobia/minzip/%40d3-maps%2Fvue?color=%2342b883&label=%40d3-maps%2Fvue)](https://www.npmjs.com/package/@d3-maps/vue) [![@d3-maps/react bundle size](https://img.shields.io/bundlephobia/minzip/%40d3-maps%2Freact?color=%2358c4dc&label=%40d3-maps%2Freact)](https://www.npmjs.com/package/@d3-maps/react) [![@d3-maps/solid bundle size](https://img.shields.io/bundlephobia/minzip/%40d3-maps%2Fsolid?color=%2360a5fa&label=%40d3-maps%2Fsolid)](https://www.npmjs.com/package/@d3-maps/solid)
+# d3-maps <img src="https://raw.githubusercontent.com/souljorje/d3-maps/refs/heads/main/packages/docs/public/d3-maps-logo.svg" alt ="d3-maps logo" width="20" height="20"> [![CI](https://github.com/souljorje/d3-maps/actions/workflows/ci.yml/badge.svg)](https://github.com/souljorje/d3-maps/actions/workflows/ci.yml) [![Netlify Status](https://api.netlify.com/api/v1/badges/619b15fb-c666-48ed-9715-894474c88e35/deploy-status)](https://d3-maps.netlify.app) [![@d3-maps/vue bundle size](https://img.shields.io/bundlephobia/minzip/%40d3-maps%2Fvue?color=%2342b883&label=%40d3-maps%2Fvue)](https://www.npmjs.com/package/@d3-maps/vue) [![@d3-maps/react bundle size](https://img.shields.io/bundlephobia/minzip/%40d3-maps%2Freact?color=%2358c4dc&label=%40d3-maps%2Freact)](https://www.npmjs.com/package/@d3-maps/react) [![@d3-maps/svelte bundle size](https://img.shields.io/bundlephobia/minzip/%40d3-maps%2Fsvelte?color=%23ff3e00&label=%40d3-maps%2Fsvelte)](https://www.npmjs.com/package/@d3-maps/svelte) [![@d3-maps/solid bundle size](https://img.shields.io/bundlephobia/minzip/%40d3-maps%2Fsolid?color=%2360a5fa&label=%40d3-maps%2Fsolid)](https://www.npmjs.com/package/@d3-maps/solid)
 
-Interactive SVG maps toolkit for React 19, Vue 3 and Solid 2.
+Interactive SVG maps toolkit for React 19, Vue 3, Svelte 5 and Solid 2.
 
 Build choropleths, markers, routes, bubble and zoomable maps with components powered by D3.
-
-<sub>Svelte support coming soon.</sub>
 
 [**Docs**](https://d3-maps.netlify.app/guide) · [**Examples**](https://d3-maps.netlify.app/examples) · [**Migrate from react-simple-maps**](https://d3-maps.netlify.app/guide/migration-from-react-simple-maps)
 
@@ -108,6 +106,48 @@ export function MapView() {
 }
 ```
 
+### Svelte
+
+```bash
+npm install @d3-maps/svelte
+```
+
+<details>
+  <summary>pnpm, bun, CDN</summary>
+
+  ```bash
+  pnpm add @d3-maps/svelte
+  ```
+
+  ```bash
+  bun add @d3-maps/svelte
+  ```
+
+  ```html
+  <link rel="stylesheet" href="https://esm.sh/@d3-maps/svelte/style.css?raw">
+  <script type="module">
+    import { mount } from 'https://esm.sh/svelte@5'
+    import { MapBase, MapFeatures } from 'https://esm.sh/@d3-maps/svelte?deps=svelte@5'
+  </script>
+  ```
+</details>
+
+The example uses map data from `@d3-maps/atlas`.
+
+```svelte
+<script lang="ts">
+  import '@d3-maps/svelte/style.css'
+  import data from '@d3-maps/atlas/world/countries/countries-110m'
+  import { MapBase, MapFeatures, MapZoom } from '@d3-maps/svelte'
+</script>
+
+<MapBase>
+  <MapZoom>
+    <MapFeatures {data} />
+  </MapZoom>
+</MapBase>
+```
+
 ### Solid
 
 ```bash
@@ -166,7 +206,7 @@ export function MapView() {
 | Case | Support | Notes |
 |---|:---:|---|
 | Interactive SVG maps | ✅ | Choropleth, bubble, heatmap, etc |
-| Components API | ✅ | React, Vue and Solid packages |
+| Components API | ✅ | React, Vue, Svelte and Solid packages |
 | GeoJSON/TopoJSON rendering | ✅ | Geographic data to SVG |
 | Markers, lines, annotations | ✅ | Framework-native components |
 | Zoomable maps | ✅ | Mobile & desktop zoom and pan |

@@ -10,8 +10,8 @@ Make map creation with D3 simple, reactive, and responsive out of the box, acros
   ├─ core/  # framework-agnostic core utilities (@d3-maps/core)
   ├─ react/ # React adapter (@d3-maps/react)
   ├─ vue/   # Vue adapter (@d3-maps/vue)
-  ├─ svelte/ # Svelte adapter (planned)
-  └─ solid/  # Solid adapter
+  ├─ svelte/ # Svelte adapter (@d3-maps/svelte)
+  └─ solid/  # Solid adapter (@d3-maps/solid)
 ```
 
 ## Stack
@@ -27,7 +27,7 @@ Make map creation with D3 simple, reactive, and responsive out of the box, acros
 | Layer | Package | Responsibility |
 | --- | --- | --- |
 | Core | @d3-maps/core | Framework-agnostic map models, contracts, and behavior utilities. |
-| Adapter | @d3-maps/react, @d3-maps/vue, @d3-maps/solid | Framework bindings that consume core contracts/utilities only. |
+| Adapter | @d3-maps/react, @d3-maps/vue, @d3-maps/svelte and @d3-maps/solid | Framework bindings that consume core contracts/utilities only. |
 | Docs | docs | VitePress site, examples, and API reference rendering. |
 
 ## Core Conventions

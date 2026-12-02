@@ -1,7 +1,7 @@
 ---
 prev: false
 next: false
-description: Core concepts for d3-maps in React, Vue and Solid. Projections, features, mesh, markers, zoom, and responsive rendering
+description: Core concepts for d3-maps in React, Vue, Svelte and Solid. Projections, features, mesh, markers, zoom, and responsive rendering
 ---
 
 # Core concepts

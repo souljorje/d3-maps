@@ -14,11 +14,7 @@
           <MapFeatures
             :data="data"
             :transformer="transformer"
-            :styles="{
-              default: { fill: 'lightblue' },
-              hover: { fill: 'skyblue' },
-              active: { fill: 'lightskyblue' },
-            }"
+            :styles="styles"
           />
           <MapMesh
             :data="data"
@@ -56,6 +52,13 @@ import {
 } from 'vue'
 
 const data = ref<MapData>()
+
+const styles = {
+  default: { fill: 'lightblue' },
+  focus: { stroke: 'deepskyblue' },
+  hover: { fill: 'skyblue' },
+  active: { fill: 'lightskyblue' },
+}
 
 const transformer: MapFeatureTransformer = (features) => (
   features.filter((feature) => feature.properties?.name !== 'Antarctica')

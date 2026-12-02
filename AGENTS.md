@@ -1,6 +1,6 @@
 # D3-maps
 
-Interactive SVG maps toolkit with framework-agnostic core, React, Vue, and Solid adapters, and VitePress docs.
+Interactive SVG maps toolkit with a framework-agnostic core, adapters for React, Vue, Svelte and Solid, and VitePress docs.
 
 ## Global rules
 
@@ -14,6 +14,7 @@ Interactive SVG maps toolkit with framework-agnostic core, React, Vue, and Solid
 - [Core Guide](packages/core/AGENTS.md)
 - [React Guide](packages/react/AGENTS.md)
 - [Vue Guide](packages/vue/AGENTS.md)
+- [Svelte Guide](packages/svelte/AGENTS.md)
 - [Solid Guide](packages/solid/AGENTS.md)
 - [Docs Guide](packages/docs/AGENTS.md)
 
@@ -24,7 +25,7 @@ Interactive SVG maps toolkit with framework-agnostic core, React, Vue, and Solid
   ├─ core/  # framework-agnostic core utilities (@d3-maps/core)
   ├─ react/ # React adapter (@d3-maps/react)
   ├─ vue/   # Vue adapter (@d3-maps/vue)
-  ├─ svelte/ # Svelte adapter (planned)
+  ├─ svelte/ # Svelte adapter (@d3-maps/svelte)
   └─ solid/  # Solid adapter (@d3-maps/solid)
 ```
 
@@ -55,7 +56,7 @@ Interactive SVG maps toolkit with framework-agnostic core, React, Vue, and Solid
 | Reference | When to read |
 |---|---|
 | [Architecture](.agents/references/architecture.md) | Understand project boundaries and mandatory principles |
-| [Adapter Development](.agents/references/adapter-development.md) | Read for implementation touching React, Vue, or other adapter behavior |
+| [Adapter Development](.agents/references/adapter-development.md) | Read for implementation touching adapter behavior |
 | [AGENTS Style Guide](.agents/references/agents-style.md) | Read when editing AGENTS.md files, `.agents/references` or any other agent-facing docs |
 | [Build Policy](.agents/references/build.md) | Read when working with tsdown, Turbo, package exports, DTS, CSS or other build changes. |
 | [Code Style](.agents/references/code-style.md) | Read for TypeScript, markdown and other shared conventions. |

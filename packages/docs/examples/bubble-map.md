@@ -14,6 +14,10 @@
 
 <<< ../.vitepress/examples/react/bubble-map.tsx
 
+== Svelte
+
+<<< ../.vitepress/examples/svelte/bubble-map.svelte
+
 == Solid
 
 <<< ../.vitepress/examples/solid/bubble-map.tsx

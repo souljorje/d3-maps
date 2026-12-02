@@ -14,6 +14,10 @@
 
 <<< ../.vitepress/examples/react/basic-map.tsx
 
+== Svelte
+
+<<< ../.vitepress/examples/svelte/basic-map.svelte
+
 == Solid
 
 <<< ../.vitepress/examples/solid/basic-map.tsx

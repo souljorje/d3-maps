@@ -14,6 +14,10 @@
 
 <<< ../.vitepress/examples/react/choropleth-map.tsx
 
+== Svelte
+
+<<< ../.vitepress/examples/svelte/choropleth-map.svelte
+
 == Solid
 
 <<< ../.vitepress/examples/solid/choropleth-map.tsx

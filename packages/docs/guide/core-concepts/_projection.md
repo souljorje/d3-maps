@@ -38,6 +38,21 @@ import { geoEquirectangular } from 'd3-geo'
 </MapBase>
 ```
 
+== Svelte
+
+```svelte{2,5} [svelte]
+<script lang="ts">
+  import { geoEquirectangular } from 'd3-geo'
+</script>
+
+<MapBase projection={geoEquirectangular}>
+  <MapFeatures
+    {data}
+    {transformer}
+  />
+</MapBase>
+```
+
 == Solid
 
 ```tsx{1,4} [solid]

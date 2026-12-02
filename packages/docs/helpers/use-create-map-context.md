@@ -1,5 +1,5 @@
 ---
-description: Helpers for creating and reusing shared D3 SVG map context outside the root map component with React, Vue and Solid
+description: Helpers for creating and reusing shared D3 SVG map context outside the root map component with React, Vue, Svelte and Solid
 ---
 
 # useCreateMapContext
@@ -14,6 +14,7 @@ Use it when `MapBase` and sibling UI should share the same resolved map state
 | --- | --- |
 | `@d3-maps/vue` | `ComputedRef<`[MapContext](/api/core/map#mapcontext)`>` |
 | `@d3-maps/react` | [MapContext](/api/core/map#mapcontext) |
+| `@d3-maps/svelte` | [MapContext](/api/core/map#mapcontext) from `makeMapContext` |
 
 See [MapContext API](/api/core/map#mapcontext)
 
@@ -83,6 +84,25 @@ export function Example({ data }: { data: MapData }) {
 }
 ```
 
+== Svelte
+
+Svelte exports `makeMapContext` for this use case.
+
+```svelte
+<script lang="ts">
+  import { makeMapContext, MapBase, MapFeatures, type MapData } from '@d3-maps/svelte'
+  import Toolbar from './Toolbar.svelte'
+
+  let { data }: { data: MapData } = $props()
+  const context = makeMapContext({ width: 420 })
+</script>
+
+<Toolbar {context} />
+<MapBase {context}>
+  <MapFeatures {data} />
+</MapBase>
+```
+
 == Solid
 
 Solid exposes `makeMapContext` for this use case. Wrap it in `createMemo` when its inputs are reactive.
@@ -110,9 +130,9 @@ If neither `config` nor `context` is provided, the helper creates a context from
 
 ## Best Practice
 
-- Use `useCreateMapContext` in the parent when controls, toolbars, or other sibling UI need the same map context as `MapBase`
+- Create the context in the parent when controls, toolbars, or other sibling UI need the same map context as `MapBase`
 - Use [useMapContext](/helpers/use-map-context) inside custom layers rendered under `MapBase`
-- Use `MapBase` slot or render-prop context when that already gives you what you need
+- Use `MapBase` slot, render-prop, or snippet context when that already gives you what you need
 
 ## Examples
 

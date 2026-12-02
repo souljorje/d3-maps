@@ -37,6 +37,17 @@ function transformer(features) {
 </MapBase>
 ```
 
+== Svelte
+
+```svelte{4} [svelte]
+<MapBase>
+  <MapFeatures
+    {data}
+    {transformer}
+  />
+</MapBase>
+```
+
 == Solid
 
 ```tsx{4} [solid]

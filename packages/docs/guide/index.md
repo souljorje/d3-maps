@@ -1,10 +1,10 @@
 ---
-description: Interactive SVG maps for React, Vue and Solid. Choropleth & bubble maps, markers, lines, zoom and more. Powered by D3. GeoJSON & TopoJSON support.
+description: Interactive SVG maps for React, Vue, Svelte and Solid. Choropleth & bubble maps, markers, lines, zoom and more. Powered by D3. GeoJSON & TopoJSON support.
 ---
 
 # Get started
 
-`d3-maps` is a toolkit for interactive SVG maps in React, Vue and Solid. Reactive components, pure SVG and D3.js power without low-level wiring.
+`d3-maps` is a toolkit for interactive SVG maps in React, Vue, Svelte and Solid. Reactive components, pure SVG and D3.js power without low-level wiring.
 
 Let's build your first map 👇
 
@@ -76,6 +76,40 @@ bun add @d3-maps/react
   import { createRoot } from 'https://esm.sh/react-dom@19/client'
   import { MapBase, MapFeatures } from 'https://esm.sh/@d3-maps/react'
   import 'https://esm.sh/@d3-maps/react/style.css'
+</script>
+```
+
+:::
+
+=== Svelte
+
+:::tabs key:package-manager
+
+== npm
+
+```bash
+npm install @d3-maps/svelte
+```
+
+== pnpm
+
+```bash
+pnpm add @d3-maps/svelte
+```
+
+== bun
+
+```bash
+bun add @d3-maps/svelte
+```
+
+== CDN
+
+```html
+<link rel="stylesheet" href="https://esm.sh/@d3-maps/svelte/style.css?raw">
+<script type="module">
+  import { mount } from 'https://esm.sh/svelte@5'
+  import { MapBase, MapFeatures } from 'https://esm.sh/@d3-maps/svelte?deps=svelte@5'
 </script>
 ```
 
@@ -174,6 +208,21 @@ export function MapView({ data }: { data: MapData }) {
 }
 ```
 
+== Svelte
+
+```svelte [svelte]
+<script lang="ts">
+  import '@d3-maps/svelte/style.css'
+  import { MapBase, MapFeatures, type MapData } from '@d3-maps/svelte'
+
+  let { data }: { data: MapData } = $props()
+</script>
+
+<MapBase>
+  <MapFeatures {data} />
+</MapBase>
+```
+
 == Solid
 
 ```tsx [solid]
@@ -200,7 +249,7 @@ export function MapView(props: { data: MapData }) {
 | Case | Supported | Notes |
 |---|:---:|---|
 | SVG map charts | ✅ | Choropleth, bubble, heatmap, etc |
-| Components API | ✅ | React, Vue and Solid packages |
+| Components API | ✅ | React, Vue, Svelte and Solid packages |
 | GeoJSON/TopoJSON rendering | ✅ | Renders to SVG |
 | Markers, lines, annotations | ✅ | Framework-native components |
 | Zoomable maps | ✅ | SVG zoom and pan |

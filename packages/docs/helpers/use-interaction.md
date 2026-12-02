@@ -1,5 +1,5 @@
 ---
-description: Helper for interaction state and resolved styles on custom D3 SVG map objects with React, Vue and Solid
+description: Helper for interaction state and resolved styles on custom D3 SVG map objects with React, Vue, Svelte and Solid
 ---
 
 # useInteraction
@@ -90,6 +90,26 @@ export function CustomFeaturePath({ d }: { d: string }) {
     />
   )
 }
+```
+
+== Svelte
+
+The `useInteraction` helper is available in React and Vue. In Svelte, use the `styles` prop on `MapElement`.
+
+```svelte
+<script lang="ts">
+  import { MapElement, type MapElementProps } from '@d3-maps/svelte'
+
+  let { d }: { d: string } = $props()
+  const styles: MapElementProps['styles'] = {
+    default: 'opacity: 0.9',
+    focus: 'stroke: darkgreen',
+    hover: 'opacity: 0.8',
+    active: 'stroke: green',
+  }
+</script>
+
+<MapElement {d} {styles} tabindex={0} />
 ```
 
 == Solid

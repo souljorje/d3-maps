@@ -31,7 +31,7 @@ Generated docs content for `packages/docs`.
 | Rule | Requirement |
 | --- | --- |
 | Wrapper pages | Do not manually edit generated wrappers in packages/docs/examples/*.md. |
-| Example source | Edit Vue demos in packages/docs/.vitepress/examples/*.vue and matching React and Solid snippets in the react and solid subdirectories. |
+| Example source | Edit Vue demos in packages/docs/.vitepress/examples/*.vue and matching React, Svelte and Solid snippets in the react, svelte and solid subdirectories. |
 | API docs | `pnpm docs:build` regenerates API docs through the docs package `prebuild`; `pnpm typedoc` stays available for manual regeneration. |
 | API output | Treat packages/docs/api/core as generated output and do not commit it. |
 | Validation | Run `pnpm docs:build` for both local docs validation and deploy-path validation. |

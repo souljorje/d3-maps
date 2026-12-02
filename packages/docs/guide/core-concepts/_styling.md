@@ -2,13 +2,25 @@
 
 [MapElement](/components/map-element)*, [MapFeature](/components/map-feature), [MapMarker](/components/map-marker), [MapLine](/components/map-line), and [MapAnnotation](/components/map-annotation) expose a `styles` prop for interaction-state styling  
 
-<!-- TODO: check if it works with Svelte -->
+The React, Vue and Solid snippets use style objects.
+
 ```ts
 const styles = {
   default: { fill: 'lightblue' }, // default state
   focus: { stroke: 'deepskyblue' }, // on keyboard focus
   hover: { fill: 'skyblue' }, // on hover
   active: { fill: 'lightskyblue' }, // on mousedown
+}
+```
+
+In Svelte, define the styles with CSS declaration strings.
+
+```ts
+const styles = {
+  default: 'fill: lightblue',
+  focus: 'stroke: deepskyblue',
+  hover: 'fill: skyblue',
+  active: 'fill: lightskyblue',
 }
 ```
 
@@ -78,6 +90,35 @@ const styles = {
 </MapBase>
 ```
 
+== Svelte
+
+```svelte{11} [svelte]
+<MapBase projection={geoEquirectangular}>
+  <MapZoom>
+    <MapSphere
+      fill="var(--vp-c-bg-alt)"
+      stroke="var(--vp-c-border)"
+    >
+      <MapGraticule />
+      <MapFeatures
+        {data}
+        {transformer}
+        {styles}
+      />
+      <MapMesh {data} stroke="#fff" />
+      <MapMarker coordinates={[-83.0457538, 42.331427]}>
+        <text
+          font-size="14"
+          y="-6"
+          text-anchor="middle"
+        >Sweet home 🧡</text>
+        <circle r="3" />
+      </MapMarker>
+    </MapSphere>
+  </MapZoom>
+</MapBase>
+```
+
 == Solid
 
 ```tsx{13} [solid]
@@ -129,6 +170,12 @@ import '@d3-maps/vue/style.css'
 
 ```ts
 import '@d3-maps/react/style.css'
+```
+
+== Svelte
+
+```ts
+import '@d3-maps/svelte/style.css'
 ```
 
 == Solid

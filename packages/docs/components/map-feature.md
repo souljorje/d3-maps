@@ -1,5 +1,5 @@
 ---
-description: Interactive SVG path component for a single D3 map feature in React, Vue and Solid
+description: Interactive SVG path component for a single D3 map feature in React, Vue, Svelte and Solid
 ---
 
 # MapFeature
@@ -45,6 +45,18 @@ Use native SVG path attrs like `fill`, `stroke`, `role`, and `aria-label` direct
       fill="darkorange"
     />
   ))}
+</MapFeatures>
+```
+
+== Svelte
+
+```svelte
+<MapFeatures data={mapData}>
+  {#snippet children({ features })}
+    {#each features as feature (feature.key)}
+      <MapFeature d={feature.d} fill="darkorange" />
+    {/each}
+  {/snippet}
 </MapFeatures>
 ```
 

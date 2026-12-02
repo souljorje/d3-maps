@@ -1,6 +1,6 @@
 # Adapter Development
 
-Shared workflow for React, Vue, Solid and future adapters
+Shared workflow for React, Vue, Svelte and Solid adapters.
 
 ## Adapter AGENTS De-Dup
 - Keep cross-adapter rules in this file and in [Architecture](architecture.md)

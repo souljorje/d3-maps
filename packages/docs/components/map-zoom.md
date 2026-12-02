@@ -1,5 +1,5 @@
 ---
-description: Component for D3 SVG map pan and zoom in React, Vue and Solid
+description: Component for D3 SVG map pan and zoom in React, Vue, Svelte and Solid
 ---
 
 # MapZoom
@@ -39,6 +39,8 @@ In React and Vue, the component ref exposes
 - `zoomBehavior` — stable [d3-zoom behavior](https://d3js.org/d3-zoom#zoom)
 - programmatic zoom methods, see [useMapZoom](/helpers/use-map-zoom) for API and usage
 
+In Svelte, `bind:this` and the `onReady` callback expose a `MapZoomHandle` with the zoom commands, `getContainer()`, and `getZoomBehavior()`. The behavior stays available before attachment and after detachment.
+
 In Solid, `ref` receives the SVG group. `onReady` receives a `MapZoomHandle` with zoom commands, `getContainer()` and `getZoomBehavior()`. The behavior stays stable for the lifetime of the handle.
 
 ## Events
@@ -64,6 +66,14 @@ Use `@click` for a press where the pointer stays still or `@zoom-end` for the en
 - `onZoomEnd(event: ZoomEvent)`
 
 Use `onClick` for a press where the pointer stays still or `onZoomEnd` for the end of a pan.
+
+== Svelte
+
+- `onZoomStart(event: ZoomEvent)`
+- `onZoom(event: ZoomEvent)`
+- `onZoomEnd(event: ZoomEvent)`
+
+Use `onclick` for a press where the pointer stays still or `onZoomEnd` for the end of a pan.
 
 == Solid
 
@@ -132,6 +142,30 @@ export function Example() {
     </MapZoom>
   )
 }
+```
+
+== Svelte
+
+```svelte
+<script lang="ts">
+  import { MapBase, MapFeatures, MapZoom, type MapData, type MapZoomHandle, useMapZoom } from '@d3-maps/svelte'
+
+  let { data }: { data: MapData } = $props()
+  let zoomRef = $state<MapZoomHandle>()
+  const zoom = useMapZoom(() => zoomRef)
+  const transition = { duration: 600 }
+
+  function zoomIn() {
+    zoom.scaleWith(0.5)
+  }
+</script>
+
+<button type="button" onclick={zoomIn}>Zoom in</button>
+<MapBase>
+  <MapZoom bind:this={zoomRef} minZoom={1} maxZoom={6} {transition}>
+    <MapFeatures {data} />
+  </MapZoom>
+</MapBase>
 ```
 
 == Solid

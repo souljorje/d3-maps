@@ -2,7 +2,7 @@
 
 A feature is any natural or human-made geographic object: country, road, land, river, etc.
 
-[MapFeatures](/components/map-features) renders the full collection, while [MapFeature](/components/map-feature) handles custom single-feature rendering. The slot or render-function form exposes per-feature rendering control.
+[MapFeatures](/components/map-features) renders the full collection, while [MapFeature](/components/map-feature) handles custom single-feature rendering. A slot, render function or snippet gives you control over each feature.
 
 :::tabs key:framework
 
@@ -47,6 +47,23 @@ A feature is any natural or human-made geographic object: country, road, land, r
         />
       ))
     }
+  </MapFeatures>
+</MapBase>
+```
+
+== Svelte
+
+```svelte{5-11} [svelte]
+<MapBase projection={geoEquirectangular}>
+  <MapFeatures
+    {data}
+    {transformer}
+  >
+    {#snippet children({ features })}
+      {#each features as feature (feature.key)}
+        <MapFeature d={feature.d} />
+      {/each}
+    {/snippet}
   </MapFeatures>
 </MapBase>
 ```

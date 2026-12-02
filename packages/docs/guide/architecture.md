@@ -17,11 +17,9 @@ description: Explanation of the d3-maps core architecture and adapter responsibi
 
 ## Adapters
 
-`@d3-maps/react`, `@d3-maps/vue` and `@d3-maps/solid`*
+`@d3-maps/react`, `@d3-maps/vue`, `@d3-maps/svelte` and `@d3-maps/solid`
 implement framework-specific integrations using `core`
 
 - Components and hooks
 - Reactivity for props, state, and events
 - Native SVG rendering
-
-<sup>\*`@d3-maps/svelte` coming soon</sup>

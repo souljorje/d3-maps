@@ -1,5 +1,5 @@
 ---
-description: Helper for reading map size, projection, and path state inside custom D3 SVG map layers with React, Vue and Solid
+description: Helper for reading map size, projection, and path state inside custom D3 SVG map layers with React, Vue, Svelte and Solid
 ---
 
 # useMapContext
@@ -14,6 +14,7 @@ Throws an error if used outside `MapBase`
 | --- | --- |
 | `@d3-maps/vue` | `ComputedRef<`[MapContext](/api/core/map#mapcontext)`>` |
 | `@d3-maps/react` | [MapContext](/api/core/map#mapcontext) |
+| `@d3-maps/svelte` | `() => MapContext` |
 | `@d3-maps/solid` | `Accessor<`[MapContext](/api/core/map#mapcontext)`>` |
 
 See [MapContext API](/api/core/map#mapcontext)
@@ -56,6 +57,21 @@ function SizeLabel() {
 }
 ```
 
+== Svelte
+
+Call `useMapContext()` during component initialization. Read the returned getter in a derived expression or in the template to track updates.
+
+```svelte
+<script lang="ts">
+  import { useMapContext } from '@d3-maps/svelte'
+
+  const context = useMapContext()
+  const sizeLabel = $derived(`${context().width}x${context().height}`)
+</script>
+
+<text x="12" y="20" font-size="14" fill="#111">{sizeLabel}</text>
+```
+
 == Solid
 
 ```tsx
@@ -78,5 +94,5 @@ function SizeLabel() {
 
 - Use `useMapContext` in components rendered inside `MapBase`
 - Pass data explicitly to built-in layers and custom data layers
-- Use `MapBase` slot or render-prop context when that already gives you what you need
-- Use [useCreateMapContext](/helpers/use-create-map-context) in the parent and pass the same `context` object to both `MapBase` and any sibling UI that needs it
+- Use `MapBase` slot, render-prop, or snippet context when that already gives you what you need
+- [Create the context in the parent](/helpers/use-create-map-context) and pass the same `context` object to both `MapBase` and any sibling UI that needs it
