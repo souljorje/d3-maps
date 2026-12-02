@@ -1,22 +1,13 @@
 import type {
+  DefaultZoomBehavior,
   ZoomCommands,
   ZoomEvent,
   ZoomProps,
 } from '@d3-maps/core'
-import type {
-  ComputedRef,
-  InjectionKey,
-  Ref,
-} from 'vue'
+import type { InjectionKey, Ref } from 'vue'
 
+import { createMapZoom } from '@d3-maps/core'
 import {
-  applyZoomEventTransform,
-  createZoomBehavior,
-  createZoomCommands,
-  setupZoom,
-} from '@d3-maps/core'
-import {
-  computed,
   onMounted,
   onUnmounted,
   provide,
@@ -40,7 +31,7 @@ export interface ResolvedZoomProps extends ZoomProps {
 
 export interface CreateMapZoomResult {
   commands: ZoomCommands
-  zoomBehavior: ComputedRef<ReturnType<typeof createZoomBehavior>>
+  zoomBehavior: DefaultZoomBehavior
 }
 
 export function useCreateMapZoom(
@@ -50,48 +41,37 @@ export function useCreateMapZoom(
 ): CreateMapZoomResult {
   const context = useMapContext()
 
-  const zoomBehavior = computed(() => {
-    return createZoomBehavior(context.value, {
+  const { behavior, commands, update, attach } = createMapZoom(
+    () => context.value,
+    () => ({
       minZoom: props.minZoom,
       maxZoom: props.maxZoom,
       config: props.config,
-      onZoomStart: (event) => eventCallbacks.onZoomStart?.(event),
-      onZoom: (event) => {
-        applyZoomEventTransform(container.value, event)
-        eventCallbacks.onZoom?.(event)
-      },
-      onZoomEnd: (event) => eventCallbacks.onZoomEnd?.(event),
-    })
-  })
-
-  const commands = createZoomCommands({
-    element: () => container.value,
-    behavior: () => zoomBehavior.value,
-    context: () => context.value,
-    minZoom: () => props.minZoom,
-    maxZoom: () => props.maxZoom,
-    transition: () => props.transition,
-  })
+      transition: props.transition,
+      ...eventCallbacks,
+    }),
+  )
 
   provide(mapZoomKey, true)
 
-  let stopBehaviorWatch: (() => void) | undefined
-  onMounted(() => {
-    stopBehaviorWatch = watch(zoomBehavior, (behavior) => {
-      if (!container.value) return
-      setupZoom({
-        element: container.value,
-        behavior,
-      })
-    }, { immediate: true })
-  })
+  watch([
+    () => context.value.width,
+    () => context.value.height,
+    () => props.minZoom,
+    () => props.maxZoom,
+    () => props.config,
+  ], update, { immediate: true })
 
+  let detach: (() => void) | undefined
+  onMounted(() => {
+    if (container.value) detach = attach(container.value)
+  })
   onUnmounted(() => {
-    stopBehaviorWatch?.()
+    detach?.()
   })
 
   return {
     commands,
-    zoomBehavior,
+    zoomBehavior: behavior,
   }
 }
