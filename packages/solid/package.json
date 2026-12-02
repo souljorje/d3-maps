@@ -1,7 +1,7 @@
 {
   "name": "@d3-maps/solid",
   "type": "module",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "private": false,
   "description": "Interactive SVG maps toolkit for Solid 2, powered by D3",
   "author": "Georgii Bukharov <souljorje@gmail.com>",
