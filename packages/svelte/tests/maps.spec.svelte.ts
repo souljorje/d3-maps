@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
-import type { MapZoomHandle } from '../src'
+import type { MapZoomHandle, ZoomModifiers } from '../src'
 
 import { flushSync, mount, unmount } from 'svelte'
 
@@ -225,6 +225,42 @@ describe('svelte map components', () => {
     expect(behavior).toBeDefined()
     expect(zoom?.getZoomBehavior()).toBe(behavior)
     expect(commands.zoomToFeature({ type: 'Sphere' })).toBe(false)
+  })
+
+  it('reapplies in-place zoom config changes and preserves imperative filters on resize', () => {
+    const zoomConfig = $state<ZoomModifiers>({ scaleExtent: [[1, 6]] })
+    const onReady = vi.fn<(handle: MapZoomHandle) => void>()
+    const props = $state({ width: 600, zoomConfig, onReady })
+    const component = mount(Harness, { target: target(), props })
+    cleanup.push(() => unmount(component))
+    flushSync()
+
+    const [[handle]] = onReady.mock.calls
+    const behavior = handle.getZoomBehavior()
+    const defaultFilter = behavior.filter()
+    expect(behavior.scaleExtent()).toEqual([1, 6])
+
+    const configFilter = (): boolean => true
+    zoomConfig.filter = [configFilter]
+    flushSync()
+    expect(behavior.filter()).toBe(configFilter)
+
+    zoomConfig.scaleExtent![0][1] = 4
+    flushSync()
+    expect(behavior.scaleExtent()).toEqual([1, 4])
+
+    const imperativeFilter = (): boolean => false
+    behavior.filter(imperativeFilter)
+    props.width = 800
+    flushSync()
+    expect(behavior.translateExtent()).toEqual([[0, 0], [800, 400]])
+    expect(behavior.filter()).toBe(imperativeFilter)
+
+    delete zoomConfig.filter
+    delete zoomConfig.scaleExtent
+    flushSync()
+    expect(behavior.filter()).toBe(defaultFilter)
+    expect(behavior.scaleExtent()).toEqual([1, 8])
   })
 
   it('exposes the same behavior before attachment and after detachment', async () => {

@@ -21,6 +21,8 @@
   }: MapZoomProps = $props()
   let container: SVGGElement | undefined = $state()
   const context = useMapContext()
+  const width = $derived(context().width)
+  const height = $derived(context().height)
   const mapZoom = createMapZoom(context, () => ({
     minZoom,
     maxZoom,
@@ -50,8 +52,14 @@
   }
 
   $effect(() => {
-    const { width, height } = context()
-    void [width, height, minZoom, maxZoom, config]
+    // Read nested reactive config values. Functions can stay as-is in the snapshot.
+    // svelte-ignore state_snapshot_uncloneable
+    $state.snapshot(config)
+    untrack(mapZoom.configure)
+  })
+
+  $effect(() => {
+    void [width, height, minZoom, maxZoom]
     untrack(mapZoom.update)
   })
 
