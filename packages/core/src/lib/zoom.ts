@@ -31,6 +31,7 @@ import {
   ensureArray,
   getSvgElement,
   isNumber,
+  noop,
 } from './utils'
 
 import 'd3-transition'
@@ -264,6 +265,98 @@ export interface ZoomFitOptions {
   minZoom?: number
   maxZoom?: number
   padding?: number
+}
+
+const defaultZoomBehavior = zoom<SVGSVGElement, unknown>()
+const resettableZoomSettings = [
+  'clickDistance', 'constrain', 'duration', 'extent', 'filter',
+  'interpolate', 'tapDistance', 'touchable', 'wheelDelta',
+] as const
+
+function applyConfig(behavior: DefaultZoomBehavior, previous?: ZoomModifiers, config?: ZoomModifiers): void {
+  for (const key of resettableZoomSettings) {
+    if (previous?.[key] != null && config?.[key] == null) {
+      const get = defaultZoomBehavior[key] as () => unknown
+      const set = behavior[key] as (value: unknown) => void
+      set(get())
+    }
+  }
+  const previousOn = previous?.on
+  if (typeof previousOn !== 'string' && previousOn?.[1] && previousOn !== config?.on) {
+    const [typenames, listener] = previousOn
+    for (const name of typenames.trim().split(/\s+/)) {
+      if (behavior.on(name) === listener) behavior.on(name, null)
+    }
+  }
+  applyModifiers(behavior, config)
+}
+
+/**
+ * Creates a stable map zoom behavior and commands. Call update before the first
+ * attach to apply the current options. Detaching keeps the SVG's zoom transform.
+ */
+export function createMapZoom(
+  getContext: () => Pick<MapContext, 'width' | 'height' | 'path'>,
+  getOptions: () => ZoomBehaviorOptions,
+): {
+  behavior: DefaultZoomBehavior
+  commands: ZoomCommands
+  update: () => void
+  attach: (group: SVGGElement) => () => void
+} {
+  let group: SVGGElement | undefined
+  let detach: (() => void) | undefined
+  let previousConfig: ZoomModifiers | undefined
+  const behavior = zoom<SVGSVGElement, unknown>()
+    .on('start.d3maps', (event) => group && getOptions().onZoomStart?.(event))
+    .on('zoom.d3maps', (event) => {
+      if (!group) return
+      applyZoomEventTransform(group, event)
+      getOptions().onZoom?.(event)
+    })
+    .on('end.d3maps', (event) => group && getOptions().onZoomEnd?.(event))
+
+  const commands = createZoomCommands({
+    element: () => group,
+    behavior: () => behavior,
+    context: getContext,
+    minZoom: () => behavior.scaleExtent()[0],
+    maxZoom: () => behavior.scaleExtent()[1],
+    transition: () => getOptions().transition,
+  })
+
+  function update(): void {
+    const { width, height } = getContext()
+    const { minZoom = ZOOM_DEFAULTS.minZoom, maxZoom = ZOOM_DEFAULTS.maxZoom, config } = getOptions()
+    if (config?.scaleExtent == null) behavior.scaleExtent([minZoom, maxZoom])
+    if (config?.translateExtent == null) behavior.translateExtent([[0, 0], [width, height]])
+    if (config === previousConfig) return
+    applyConfig(behavior, previousConfig, config)
+    previousConfig = config
+  }
+
+  function attach(element: SVGGElement): () => void {
+    const svg = getSvgElement(element)
+    if (!svg) return noop
+    detach?.()
+    group = element
+    // D3 binds touch listeners conditionally, so remove any from an earlier attachment.
+    const selection = d3Select(svg).on('.zoom', null).call(behavior)
+    const owner = selection.on('mousedown.zoom')
+    const transform = zoomTransform(svg)
+    if (transform !== zoomIdentity) applyZoomEventTransform(group, { transform })
+
+    function cleanup(): void {
+      if (detach !== cleanup) return
+      detach = undefined
+      group = undefined
+      if (selection.on('mousedown.zoom') === owner) selection.on('.zoom', null).interrupt()
+    }
+    detach = cleanup
+    return cleanup
+  }
+
+  return { behavior, commands: createZoomCommandsProxy(() => group && commands), update, attach }
 }
 
 /**
