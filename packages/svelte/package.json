@@ -1,7 +1,7 @@
 {
   "name": "@d3-maps/svelte",
   "type": "module",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "private": false,
   "description": "Interactive SVG maps toolkit for Svelte 5, powered by D3",
   "author": "Georgii Bukharov <souljorje@gmail.com>",
