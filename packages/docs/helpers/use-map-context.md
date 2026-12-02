@@ -1,5 +1,5 @@
 ---
-description: Helper for reading map size, projection, and path state inside custom D3 SVG map layers with React and Vue
+description: Helper for reading map size, projection, and path state inside custom D3 SVG map layers with React, Vue and Solid
 ---
 
 # useMapContext
@@ -14,6 +14,7 @@ Throws an error if used outside `MapBase`
 | --- | --- |
 | `@d3-maps/vue` | `ComputedRef<`[MapContext](/api/core/map#mapcontext)`>` |
 | `@d3-maps/react` | [MapContext](/api/core/map#mapcontext) |
+| `@d3-maps/solid` | `Accessor<`[MapContext](/api/core/map#mapcontext)`>` |
 
 See [MapContext API](/api/core/map#mapcontext)
 
@@ -50,6 +51,22 @@ function SizeLabel() {
   return (
     <text x={12} y={20} fontSize={14} fill="#111">
       {context.width}x{context.height}
+    </text>
+  )
+}
+```
+
+== Solid
+
+```tsx
+import { useMapContext } from '@d3-maps/solid'
+
+function SizeLabel() {
+  const context = useMapContext()
+
+  return (
+    <text x={12} y={20} font-size="14" fill="#111">
+      {context().width}x{context().height}
     </text>
   )
 }

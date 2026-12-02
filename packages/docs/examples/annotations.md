@@ -14,6 +14,10 @@
 
 <<< ../.vitepress/examples/react/annotations.tsx
 
+== Solid
+
+<<< ../.vitepress/examples/solid/annotations.tsx
+
 :::
 
 </Demo>

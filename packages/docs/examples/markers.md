@@ -14,6 +14,10 @@
 
 <<< ../.vitepress/examples/react/markers.tsx
 
+== Solid
+
+<<< ../.vitepress/examples/solid/markers.tsx
+
 :::
 
 </Demo>

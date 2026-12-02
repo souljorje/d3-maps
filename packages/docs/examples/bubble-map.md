@@ -14,6 +14,10 @@
 
 <<< ../.vitepress/examples/react/bubble-map.tsx
 
+== Solid
+
+<<< ../.vitepress/examples/solid/bubble-map.tsx
+
 :::
 
 </Demo>

@@ -1,5 +1,5 @@
 ---
-description: Component for D3 SVG map lines, arcs, and curved paths in React and Vue
+description: Component for D3 SVG map lines, arcs, and curved paths in React, Vue and Solid
 ---
 
 # MapLine
@@ -74,6 +74,25 @@ import { curveBasis } from 'd3-shape'
 ```
 
 == React
+
+```tsx
+import { curveBasis } from 'd3-shape'
+
+<MapBase>
+  <MapFeatures data={mapData} />
+  <MapLine
+    coordinates={[
+      [-122.4194, 37.7749],
+      [-98.5795, 39.8283],
+      [-73.935242, 40.73061],
+    ]}
+    custom
+    curve={curveBasis}
+  />
+</MapBase>
+```
+
+== Solid
 
 ```tsx
 import { curveBasis } from 'd3-shape'

@@ -1,5 +1,5 @@
 ---
-description: Component for the root D3 SVG map container and shared map context in React and Vue
+description: Component for the root D3 SVG map container and shared map context in React, Vue and Solid
 ---
 
 # MapBase
@@ -54,7 +54,7 @@ defineProps<{
   data: MapData
 }>()
 
-function dataTransformer(features: MapFeatureNormalized[]) {
+function dataTransformer(features: readonly MapFeatureNormalized[]) {
   return features.map(/* some logic */)
 }
 
@@ -98,7 +98,7 @@ import {
 } from 'react'
 
 export function Example({ data }: { data: MapData }) {
-  const dataTransformer = useCallback((features: MapFeatureNormalized[]) => {
+  const dataTransformer = useCallback((features: readonly MapFeatureNormalized[]) => {
     return features.map(/* some logic */)
   }, [])
   const projectionConfig = useMemo(() => ({
@@ -123,6 +123,59 @@ export function Example({ data }: { data: MapData }) {
     </MapBase>
   )
 }
+```
+
+== Solid
+
+```tsx
+import { geoEquirectangular } from 'd3-geo'
+import {
+  MapBase,
+  MapFeatures,
+  type MapData,
+  type MapFeatureNormalized,
+  type ProjectionConfig,
+} from '@d3-maps/solid'
+
+export function Example(props: { data: MapData }) {
+  function dataTransformer(features: readonly MapFeatureNormalized[]) {
+    return features.map(/* some logic */)
+  }
+
+  const projectionConfig: ProjectionConfig = {
+    rotate: [[0, 12]], // array wrapper required
+    scale: 200, // single argument can be passed as it is
+    precision: [0.1], // also can be array-wrapped
+  }
+
+  return (
+    <MapBase
+      fit={props.data}
+      fitObjectKey="countries"
+      aspectRatio={2 / 1}
+      projection={geoEquirectangular}
+      projectionConfig={projectionConfig}
+    >
+      <MapFeatures
+        data={props.data}
+        objectKey="countries"
+        transformer={dataTransformer}
+      />
+    </MapBase>
+  )
+}
+```
+
+A render callback receives an `Accessor<MapContext>`. Call `context()` in JSX to track viewport or projection changes.
+
+```tsx
+<MapBase>
+  {(context) => (
+    <text x={12} y={20}>
+      {context().width} × {context().height}
+    </text>
+  )}
+</MapBase>
 ```
 
 :::
@@ -189,6 +242,29 @@ export function Example({ data }: { data: MapData }) {
       <Toolbar context={context} />
       <MapBase context={context}>
         <MapFeatures data={data} />
+      </MapBase>
+    </>
+  )
+}
+```
+
+== Solid
+
+```tsx
+import { makeMapContext, MapBase, MapFeatures, type MapData } from '@d3-maps/solid'
+import { createMemo } from 'solid-js'
+
+export function Example(props: { data: MapData }) {
+  const context = createMemo(() => makeMapContext({
+    fit: props.data,
+    aspectRatio: 2 / 1,
+  }))
+
+  return (
+    <>
+      <Toolbar context={context()} />
+      <MapBase context={context()}>
+        <MapFeatures data={props.data} />
       </MapBase>
     </>
   )

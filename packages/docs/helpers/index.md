@@ -1,5 +1,5 @@
 ---
-description: Helpers for custom SVG map layers, renderers, zoom logic, and shared map state in React and Vue
+description: Helpers for custom SVG map layers, renderers, zoom logic, and shared map state in React, Vue and Solid
 ---
 
 # Helpers

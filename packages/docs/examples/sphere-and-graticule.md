@@ -14,6 +14,10 @@
 
 <<< ../.vitepress/examples/react/sphere-and-graticule.tsx
 
+== Solid
+
+<<< ../.vitepress/examples/solid/sphere-and-graticule.tsx
+
 :::
 
 </Demo>

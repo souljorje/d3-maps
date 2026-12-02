@@ -1,5 +1,5 @@
 ---
-description: Component for feature rendering on D3 SVG maps in React and Vue
+description: Component for feature rendering on D3 SVG maps in React, Vue and Solid
 ---
 
 # MapFeatures
@@ -28,6 +28,10 @@ Use native SVG presentation attrs like `fill` and `stroke` directly on `MapFeatu
 - `update:features(features: MapFeatureRendered[])`
 
 == React
+
+- `onFeaturesChange(features: MapFeatureRendered[])`
+
+== Solid
 
 - `onFeaturesChange(features: MapFeatureRendered[])`
 
@@ -73,6 +77,23 @@ Use native SVG presentation attrs like `fill` and `stroke` directly on `MapFeatu
 </MapBase>
 ```
 
+== Solid
+
+```tsx
+<MapBase>
+  <MapFeatures
+    data={mapData}
+    objectKey="countries"
+    fill="darkorange"
+    styles={{
+      default: { opacity: 0.9 },
+      hover: { opacity: 0.7 },
+      active: { stroke: '#1f2937', 'stroke-width': 1.5 },
+    }}
+  />
+</MapBase>
+```
+
 :::
 
 ## Slots
@@ -110,6 +131,28 @@ Use native SVG presentation attrs like `fill` and `stroke` directly on `MapFeatu
         fill="darkorange"
       />
     ))
+  )}
+</MapFeatures>
+```
+
+== Solid
+
+The render callback receives a `features` accessor. Call `features()` in JSX to track the list.
+
+```tsx
+import { For } from 'solid-js'
+
+<MapFeatures data={mapData}>
+  {({ features }) => (
+    <For each={features()} keyed={(feature) => feature.key}>
+      {(feature) => (
+        <MapFeature
+          d={feature().d}
+          aria-label={String(feature().properties.name ?? 'Feature')}
+          fill="darkorange"
+        />
+      )}
+    </For>
   )}
 </MapFeatures>
 ```

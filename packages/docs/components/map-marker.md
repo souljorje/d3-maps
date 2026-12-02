@@ -1,5 +1,5 @@
 ---
-description: Component for D3 SVG map markers in React and Vue
+description: Component for D3 SVG map markers in React, Vue and Solid
 ---
 
 # MapMarker
@@ -66,6 +66,35 @@ Positions anything on the map based on coordinates
       />
     </MapMarker>
   ))}
+</MapBase>
+```
+
+== Solid
+
+```tsx
+import { For } from 'solid-js'
+
+<MapBase>
+  <MapFeatures data={mapData} />
+  <For each={cities}>
+    {(item) => (
+      <MapMarker
+        coordinates={[item.lon, item.lat]}
+      >
+        <text
+          font-size="16"
+          y={-6}
+          text-anchor="middle"
+        >
+          {item.city}
+        </text>
+        <circle
+          fill="#ff6f26"
+          r={3}
+        />
+      </MapMarker>
+    )}
+  </For>
 </MapBase>
 ```
 

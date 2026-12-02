@@ -1,5 +1,5 @@
 ---
-description: Helper for interaction state and resolved styles on custom D3 SVG map objects with React and Vue
+description: Helper for interaction state and resolved styles on custom D3 SVG map objects with React, Vue and Solid
 ---
 
 # useInteraction
@@ -87,6 +87,29 @@ export function CustomFeaturePath({ d }: { d: string }) {
       tabIndex={0}
       style={style}
       {...events}
+    />
+  )
+}
+```
+
+== Solid
+
+In Solid, pass state styles to `MapElement` for the same interaction behavior.
+
+```tsx
+import { MapElement } from '@d3-maps/solid'
+
+export function CustomFeaturePath(props: { d: string }) {
+  return (
+    <MapElement
+      d={props.d}
+      tabindex={0}
+      styles={{
+        default: { opacity: 0.9 },
+        focus: { stroke: 'darkgreen' },
+        hover: { opacity: 0.8 },
+        active: { stroke: 'green' },
+      }}
     />
   )
 }
